@@ -1,0 +1,161 @@
+Absolutely — I can create **everything you need** so when your AI coding tool asks *“What do you want to create?”* you can paste **one single master prompt** that tells it EXACTLY what to build from scratch.
+
+Here is the full, complete, developer-ready master prompt.
+
+---
+
+# 🚀 **THE ONLY PROMPT YOU NEED (Copy/Paste This When It Asks What You Want to Create)**
+
+**PROMPT START**
+
+I want to create a **Wood Flooring Visualizer App** that lets users upload a photo of their room and preview different wood flooring options in real time.
+Build the entire application from scratch, including project structure, UI, and core functionality.
+
+---
+
+## **📌 APP PURPOSE**
+
+Help homeowners and contractors visualize how different wood floors will look in a room using AI-powered floor detection and texture replacement.
+
+---
+
+## **📌 CORE FEATURES TO BUILD**
+
+### 1. **Image Upload & Photo Capture**
+
+* Upload image from device
+* Take photo (mobile)
+* Validate file type: JPG/PNG
+* Show preview
+
+### 2. **Floor Detection / Segmentation**
+
+Use an AI model like:
+
+* Meta “Segment Anything Model” (SAM)
+* MediaPipe
+* ONNX floor segmentation
+
+Requirements:
+
+* Detect only the floor
+* Keep shadows + lighting
+* Avoid covering furniture/walls
+* Let user manually refine mask (brush, erase)
+
+### 3. **Floor Texture Replacement**
+
+* Apply wood textures realistically
+* Keep perspective
+* Keep original shadows
+* Match lighting
+* Keep floor seams visible
+* High resolution output
+
+### 4. **Flooring Library**
+
+Include categories:
+
+* Oak (light, natural, dark)
+* Maple
+* Hickory
+* Walnut
+* Gray / Whitewashed options
+
+Controls:
+
+* Plank width selector
+* Plank direction rotation
+* Finish type (matte, satin, gloss)
+
+### 5. **UI / UX**
+
+Design clean, modern interface:
+
+* Large image preview
+* Bottom swatch carousel
+* Upload button
+* Flooring style selector
+* Before/After slider
+* Save image
+* Share with customer
+
+### 6. **Contractor Mode**
+
+* Save multiple rooms
+* Project folders
+* Customer notes
+* Generate “Flooring Proposal PDF”
+* Add estimated sqft
+* Add pricing manually
+
+### 7. **Tech Stack (AI choose the best)**
+
+The AI can choose:
+
+* React Native / Flutter / Web React
+* Backend: Node.js or Python
+* Storage: Firebase or AWS
+
+But the app must be:
+
+* Fast
+* Simple
+* Cross-platform optional
+
+---
+
+## **📌 WHAT I WANT OUTPUT FROM YOU**
+
+Generate:
+
+### ✔ Full project folder structure
+
+### ✔ All main screen files
+
+### ✔ UI component code
+
+### ✔ Floor segmentation code
+
+### ✔ Texture blending / perspective transform code
+
+### ✔ API layer (if needed)
+
+### ✔ State management
+
+### ✔ Dummy flooring textures
+
+### ✔ Instructions to run and test
+
+### ✔ Optional: Deploy steps
+
+The output should be complete enough to run a prototype immediately.
+
+---
+
+## **📌 DESIGN REFERENCE (DO NOT EMBED IFRAME)**
+
+Use this Figma as visual inspiration only:
+[https://embed.figma.com/board/4ikYJuNqN8fqqwYAIcjGMB/Welcome-to-FigJam?node-id=0-1&embed-host=share](https://embed.figma.com/board/4ikYJuNqN8fqqwYAIcjGMB/Welcome-to-FigJam?node-id=0-1&embed-host=share)
+
+Do **not** output iframe code — only recreate the design in real app code.
+
+---
+
+**PROMPT END**
+
+---
+
+# 🎉 You’re ready.
+
+When the AI coding tool asks what you want to create, paste that ENTIRE prompt.
+
+If you want, I can also:
+
+✨ create the folder structure
+✨ generate the README
+✨ write the entire app in React Native, Flutter, or Web
+✨ build the API
+✨ create mock flooring textures
+
+Just tell me which framework you want the app written in.
