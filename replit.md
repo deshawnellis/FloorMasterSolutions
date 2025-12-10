@@ -1,7 +1,7 @@
 # FloorVision - Wood Flooring Visualizer
 
 ## Overview
-FloorVision is a **100% local** wood flooring visualizer app. Upload a room photo, detect the floor using browser-based AI, and preview different wood flooring options in real-time.
+FloorVision is a **100% local** wood flooring visualizer app inspired by Floor Master Solutions. Upload a room photo, detect the floor using browser-based AI, and preview different flooring options in real-time.
 
 **Key Feature: NO API KEYS REQUIRED** - All AI processing runs locally in your browser.
 
@@ -9,9 +9,11 @@ FloorVision is a **100% local** wood flooring visualizer app. Upload a room phot
 - **Frontend**: React 18 + TypeScript + Vite
 - **Styling**: Tailwind CSS + shadcn/ui components
 - **State Management**: Zustand
-- **Backend**: Express.js (minimal - mostly serves static files)
+- **Backend**: Express.js with Replit Auth
+- **Database**: PostgreSQL (for user sessions)
 - **AI Processing**: Local browser-based algorithms (edge detection, color clustering)
 - **PDF Generation**: jsPDF
+- **Authentication**: Replit Auth (OpenID Connect)
 
 ## Key Features
 1. **Image Upload**: Drag-and-drop or file picker for room photos (JPG/PNG up to 10MB)
@@ -45,24 +47,42 @@ client/
 │   │   ├── floor-canvas.tsx       # Main canvas with local AI detection
 │   │   ├── texture-carousel.tsx   # Wood texture selector
 │   │   ├── flooring-controls.tsx  # Plank width, direction, finish
+│   │   ├── flooring-type-cards.tsx # Card-based type selection
 │   │   ├── before-after-slider.tsx
 │   │   ├── project-manager.tsx    # Contractor mode
-│   │   ├── room-details.tsx
-│   │   ├── image-upload.tsx
 │   │   └── wood-texture-preview.tsx
+│   ├── hooks/
+│   │   └── useAuth.ts            # Authentication hook
 │   ├── lib/
 │   │   ├── local-floor-detection.ts  # Local AI algorithms
-│   │   ├── flooring-textures.ts      # Wood texture definitions
+│   │   ├── flooring-textures.ts      # All texture definitions
+│   │   ├── authUtils.ts              # Auth utilities
 │   │   └── project-store.ts          # Zustand state
 │   └── pages/
-│       └── visualizer.tsx            # Main app page
+│       ├── landing.tsx               # Public landing page
+│       ├── home.tsx                  # Main selection page (Floor Master style)
+│       ├── flow/
+│       │   ├── select-features.tsx   # Texture & settings selection
+│       │   └── upload-photo.tsx      # Photo upload step
+│       └── visualizer.tsx            # Main visualizer
 server/
-├── routes.ts              # API endpoints (minimal)
-├── storage.ts             # In-memory project storage
+├── routes.ts              # API endpoints with auth
+├── replitAuth.ts          # Replit Auth setup
+├── storage.ts             # Database storage
+├── db.ts                  # Database connection
 └── index.ts
 shared/
-└── schema.ts              # TypeScript types
+└── schema.ts              # TypeScript types + DB schema
 ```
+
+## User Flow
+1. **Landing Page** - Public page with hero, features, login/join buttons
+2. **Home (LET'S DESIGN)** - Select flooring type (Wood/Carpet/Tile)
+   - Wood expands to show sub-types: Prefinished, Engineered, LVP, Unfinished
+   - Each sub-type has detailed explanation modal
+3. **Select Features** - Choose texture and customize settings
+4. **Upload Photo** - Drag-and-drop or camera capture
+5. **Visualizer** - AI floor detection and live preview
 
 ## Local AI Floor Detection
 The app uses browser-based algorithms for floor detection:

@@ -6,6 +6,26 @@ interface AppState {
   mode: "visualizer" | "contractor";
   setMode: (mode: "visualizer" | "contractor") => void;
 
+  // Flow state (for guided selection)
+  selectedType: FlooringType | null;
+  setSelectedType: (type: FlooringType | null) => void;
+  
+  selectedWoodSubType: WoodSubType | null;
+  setSelectedWoodSubType: (subType: WoodSubType | null) => void;
+  
+  uploadedImage: string | null;
+  setUploadedImage: (image: string | null) => void;
+  
+  // Convenience accessors for flow
+  plankWidth: number;
+  setPlankWidth: (width: number) => void;
+  
+  direction: 0 | 90;
+  setDirection: (dir: 0 | 90) => void;
+  
+  finishType: "matte" | "satin" | "gloss";
+  setFinishType: (type: "matte" | "satin" | "gloss") => void;
+
   // Current visualization state
   currentImage: string | null;
   setCurrentImage: (image: string | null) => void;
@@ -62,6 +82,42 @@ export const useAppStore = create<AppState>((set, get) => ({
   // Mode
   mode: "visualizer",
   setMode: (mode) => set({ mode }),
+
+  // Flow state
+  selectedType: null,
+  setSelectedType: (type) => set({ 
+    selectedType: type, 
+    selectedWoodSubType: null,
+    selectedFlooringType: type || "wood",
+  }),
+  
+  selectedWoodSubType: null,
+  setSelectedWoodSubType: (subType) => set({ selectedWoodSubType: subType }),
+  
+  uploadedImage: null,
+  setUploadedImage: (image) => set({ 
+    uploadedImage: image,
+    currentImage: image,
+  }),
+
+  // Convenience accessors
+  plankWidth: 5,
+  setPlankWidth: (width) => set((state) => ({ 
+    plankWidth: width,
+    flooringSettings: { ...state.flooringSettings, plankWidth: width },
+  })),
+  
+  direction: 0,
+  setDirection: (dir) => set((state) => ({
+    direction: dir,
+    flooringSettings: { ...state.flooringSettings, direction: dir },
+  })),
+  
+  finishType: "satin",
+  setFinishType: (type) => set((state) => ({
+    finishType: type,
+    flooringSettings: { ...state.flooringSettings, finishType: type },
+  })),
 
   // Visualization state
   currentImage: null,
@@ -198,5 +254,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     selectedTexture: null,
     flooringSettings: defaultSettings,
     showComparison: false,
+    selectedType: null,
+    selectedWoodSubType: null,
+    uploadedImage: null,
   }),
 }));

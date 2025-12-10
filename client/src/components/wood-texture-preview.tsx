@@ -45,8 +45,7 @@ export function WoodTexturePreview({
         className
       )}
       style={{
-        background: backgroundStyle,
-        backgroundSize: "100% 100%",
+        backgroundImage: backgroundStyle,
       }}
     />
   );

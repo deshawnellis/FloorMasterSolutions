@@ -5,13 +5,37 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
+import Home from "@/pages/home";
+import SelectFeatures from "@/pages/flow/select-features";
+import UploadPhoto from "@/pages/flow/upload-photo";
 import Visualizer from "@/pages/visualizer";
 
 function Router() {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
   return (
     <Switch>
-      <Route path="/" component={Visualizer} />
+      {!isAuthenticated ? (
+        <Route path="/" component={Landing} />
+      ) : (
+        <>
+          <Route path="/" component={Home} />
+          <Route path="/flow/features" component={SelectFeatures} />
+          <Route path="/flow/upload" component={UploadPhoto} />
+          <Route path="/visualizer" component={Visualizer} />
+        </>
+      )}
       <Route component={NotFound} />
     </Switch>
   );
