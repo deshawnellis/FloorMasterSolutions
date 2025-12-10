@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 import { 
   Download, 
   Share2, 
@@ -12,7 +13,8 @@ import {
   Palette,
   ArrowLeft,
   Loader2,
-  Save
+  Save,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/lib/project-store";
@@ -28,6 +30,7 @@ import { RoomDetails } from "@/components/room-details";
 import { apiRequest } from "@/lib/queryClient";
 
 export default function Visualizer() {
+  const [, navigate] = useLocation();
   const { toast } = useToast();
   const previewRef = useRef<HTMLDivElement>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -264,6 +267,15 @@ export default function Visualizer() {
               >
                 <Share2 className="w-4 h-4" />
                 Share
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => navigate("/contractors")}
+                className="gap-2"
+                data-testid="button-find-contractors"
+              >
+                <Users className="w-4 h-4" />
+                Find Contractors
               </Button>
             </>
           )}

@@ -61,9 +61,11 @@ client/
 │   └── pages/
 │       ├── landing.tsx               # Public landing page
 │       ├── home.tsx                  # Main selection page (Floor Master style)
+│       ├── contractors.tsx           # Contractor matching page
 │       ├── flow/
 │       │   ├── select-features.tsx   # Texture & settings selection
-│       │   └── upload-photo.tsx      # Photo upload step
+│       │   ├── upload-photo.tsx      # Photo upload step
+│       │   └── summary.tsx           # Selection summary before visualizer
 │       └── visualizer.tsx            # Main visualizer
 server/
 ├── routes.ts              # API endpoints with auth
@@ -79,10 +81,12 @@ shared/
 1. **Landing Page** - Public page with hero, features, login/join buttons
 2. **Home (LET'S DESIGN)** - Select flooring type (Wood/Carpet/Tile)
    - Wood expands to show sub-types: Prefinished, Engineered, LVP, Unfinished
-   - Each sub-type has detailed explanation modal
+   - Each sub-type has detailed explanation modal with educational content
 3. **Select Features** - Choose texture and customize settings
 4. **Upload Photo** - Drag-and-drop or camera capture
-5. **Visualizer** - AI floor detection and live preview
+5. **Summary** - Review all selections before visualization with edit options
+6. **Visualizer** - AI floor detection and live preview
+7. **Contractors** - Find and contact verified flooring contractors
 
 ## Local AI Floor Detection
 The app uses browser-based algorithms for floor detection:
@@ -114,6 +118,13 @@ The app runs on port 5000.
 - Left sidebar for projects in Contractor mode
 
 ## Recent Changes
+- **December 10, 2025**: Added Summary and Contractors pages
+  - Created Summary page showing all selections before visualization
+  - Edit buttons allow modifying individual selections
+  - Created Contractors page with verified contractor listings
+  - Added "Find Contractors" button to visualizer header
+  - Full mobile-responsive design with Sheet sidebar pattern
+  - Complete guided flow: Home → Features → Upload → Summary → Visualizer → Contractors
 - **December 10, 2025**: Converted from OpenAI API to 100% local processing
   - Removed all OpenAI dependencies
   - Implemented local floor detection using canvas-based algorithms

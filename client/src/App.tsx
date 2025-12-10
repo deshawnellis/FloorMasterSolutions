@@ -11,7 +11,9 @@ import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import SelectFeatures from "@/pages/flow/select-features";
 import UploadPhoto from "@/pages/flow/upload-photo";
+import Summary from "@/pages/flow/summary";
 import Visualizer from "@/pages/visualizer";
+import Contractors from "@/pages/contractors";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -33,7 +35,9 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/flow/features" component={SelectFeatures} />
           <Route path="/flow/upload" component={UploadPhoto} />
+          <Route path="/flow/summary" component={Summary} />
           <Route path="/visualizer" component={Visualizer} />
+          <Route path="/contractors" component={Contractors} />
         </>
       )}
       <Route component={NotFound} />

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -6,16 +7,19 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { 
   Layers, 
   Grid3X3, 
   Sofa, 
   FileText, 
-  Plus, 
   ChevronRight,
   HelpCircle,
   LogOut,
   Sparkles,
+  Menu,
+  CheckCircle,
+  Info,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { 
@@ -29,16 +33,66 @@ import { useAppStore } from "@/lib/project-store";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import woodFloorImage from "@assets/stock_images/beautiful_hardwood_o_9d785241.jpg";
+import tileFloorImage from "@assets/stock_images/elegant_ceramic_tile_3e7a502b.jpg";
+import carpetFloorImage from "@assets/stock_images/soft_plush_carpet_fl_368f772d.jpg";
 
 const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
   wood: Layers,
   tile: Grid3X3,
   carpet: Sofa,
+};
+
+const flooringImages: Record<FlooringType, string> = {
+  wood: woodFloorImage,
+  tile: tileFloorImage,
+  carpet: carpetFloorImage,
+};
+
+const flooringBenefits: Record<FlooringType, string[]> = {
+  wood: [
+    "Adds natural warmth and elegance to any room",
+    "Increases home value and appeals to buyers",
+    "Can be refinished multiple times over decades",
+    "Hypoallergenic - doesn't trap dust or allergens",
+    "Wide variety of species, stains, and finishes",
+  ],
+  tile: [
+    "Extremely durable and water-resistant",
+    "Perfect for kitchens, bathrooms, and entryways",
+    "Easy to clean and maintain",
+    "Available in countless styles, colors, and patterns",
+    "Cool underfoot - great for warm climates",
+  ],
+  carpet: [
+    "Soft and comfortable underfoot",
+    "Excellent sound absorption and insulation",
+    "Adds warmth and coziness to bedrooms",
+    "Non-slip surface - safe for families",
+    "Available in many textures and colors",
+  ],
+};
+
+const flooringDetails: Record<FlooringType, { ideal: string; maintenance: string; lifespan: string }> = {
+  wood: {
+    ideal: "Living rooms, bedrooms, dining rooms, hallways",
+    maintenance: "Sweep regularly, damp mop monthly, refinish every 10-15 years",
+    lifespan: "50-100+ years with proper care",
+  },
+  tile: {
+    ideal: "Kitchens, bathrooms, laundry rooms, entryways",
+    maintenance: "Sweep and mop regularly, seal grout annually",
+    lifespan: "50-75+ years",
+  },
+  carpet: {
+    ideal: "Bedrooms, family rooms, basements, home offices",
+    maintenance: "Vacuum weekly, professional cleaning yearly",
+    lifespan: "10-15 years depending on traffic",
+  },
 };
 
 export default function Home() {
@@ -66,59 +120,84 @@ export default function Home() {
   };
 
   const firstName = user?.firstName || "Guest";
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const SidebarContent = () => (
+    <>
+      <div className="p-4 border-b">
+        <div className="flex items-center gap-2">
+          <Layers className="w-6 h-6 text-primary" />
+          <span className="font-bold text-lg">FloorVision</span>
+        </div>
+      </div>
+      
+      <div className="p-4 flex-1">
+        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+          Drafts
+        </h3>
+        <ScrollArea className="h-48">
+          {projects.length > 0 ? (
+            <div className="space-y-2">
+              {projects.map(project => (
+                <button
+                  key={project.id}
+                  className="w-full text-left p-2 rounded-lg hover-elevate text-sm"
+                  data-testid={`draft-${project.id}`}
+                >
+                  <FileText className="w-4 h-4 inline mr-2" />
+                  {project.name}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">No drafts yet</p>
+          )}
+        </ScrollArea>
+      </div>
+
+      <div className="mt-auto p-4 border-t">
+        <a href="/api/logout">
+          <Button variant="ghost" className="w-full justify-start gap-2">
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </Button>
+        </a>
+      </div>
+    </>
+  );
 
   return (
     <div className="flex h-screen bg-background">
-      {/* Left Sidebar */}
-      <div className="w-64 border-r bg-card flex flex-col">
-        <div className="p-4 border-b">
-          <div className="flex items-center gap-2">
-            <Layers className="w-6 h-6 text-primary" />
-            <span className="font-bold text-lg">FloorVision</span>
-          </div>
-        </div>
-        
-        <div className="p-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-            Drafts
-          </h3>
-          <ScrollArea className="h-48">
-            {projects.length > 0 ? (
-              <div className="space-y-2">
-                {projects.map(project => (
-                  <button
-                    key={project.id}
-                    className="w-full text-left p-2 rounded-lg hover-elevate text-sm"
-                    data-testid={`draft-${project.id}`}
-                  >
-                    <FileText className="w-4 h-4 inline mr-2" />
-                    {project.name}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">No drafts yet</p>
-            )}
-          </ScrollArea>
-        </div>
-
-        <div className="mt-auto p-4 border-t">
-          <a href="/api/logout">
-            <Button variant="ghost" className="w-full justify-start gap-2">
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </Button>
-          </a>
-        </div>
+      {/* Desktop Left Sidebar */}
+      <div className="hidden md:flex w-64 border-r bg-card flex-col">
+        <SidebarContent />
       </div>
+
+      {/* Mobile Sidebar Sheet */}
+      <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <SheetContent side="left" className="w-64 p-0 flex flex-col">
+          <SidebarContent />
+        </SheetContent>
+      </Sheet>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="border-b p-4 flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold">LET'S DESIGN</h1>
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-muted-foreground">Hi {firstName},</span>
+        <div className="border-b p-3 md:p-4 flex items-center justify-between gap-2 md:gap-4">
+          <div className="flex items-center gap-2">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="md:hidden"
+              onClick={() => setSidebarOpen(true)}
+              data-testid="button-mobile-menu"
+            >
+              <Menu className="w-5 h-5" />
+            </Button>
+            <h1 className="text-lg md:text-2xl font-bold">LET'S DESIGN</h1>
+          </div>
+          <div className="flex items-center gap-2 md:gap-3">
+            <span className="text-xs md:text-sm text-muted-foreground hidden sm:block">Hi {firstName},</span>
             <Avatar className="h-8 w-8">
               <AvatarImage src={user?.profileImageUrl || undefined} />
               <AvatarFallback>{firstName[0]}</AvatarFallback>
@@ -127,11 +206,11 @@ export default function Home() {
         </div>
 
         {/* Content */}
-        <ScrollArea className="flex-1 p-6">
-          <div className="max-w-2xl mx-auto space-y-6">
+        <ScrollArea className="flex-1 p-4 md:p-6">
+          <div className="max-w-2xl mx-auto space-y-4 md:space-y-6">
             <div className="text-center space-y-2">
-              <h2 className="text-3xl font-bold">LET'S PICK YOUR FLOORS!</h2>
-              <Badge variant="secondary" className="gap-1">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">LET'S PICK YOUR FLOORS!</h2>
+              <Badge variant="secondary" className="gap-1 text-xs">
                 <Sparkles className="w-3 h-3" />
                 100% Local AI - No API Keys Required
               </Badge>
@@ -139,119 +218,133 @@ export default function Home() {
 
             {/* Flooring Type Cards */}
             <div className="space-y-4">
-              {/* Wood */}
-              <Card 
-                className={cn(
-                  "cursor-pointer transition-all hover-elevate",
-                  selectedType === "wood" && "ring-2 ring-primary"
-                )}
-                onClick={() => handleSelectType("wood")}
-                data-testid="card-type-wood"
-              >
-                <CardHeader className="flex flex-row items-start justify-between gap-4 pb-3">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-amber-100 dark:bg-amber-900/30">
-                      <Layers className="w-6 h-6 text-amber-700 dark:text-amber-400" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-xl">Wood</CardTitle>
-                      <CardDescription className="mt-1">
-                        {flooringTypeDescriptions.wood}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <Button 
-                    variant={selectedType === "wood" ? "default" : "outline"}
-                    data-testid="button-select-wood"
+              {(["wood", "carpet", "tile"] as FlooringType[]).map((type) => {
+                const Icon = flooringTypeIcons[type];
+                const isSelected = selectedType === type;
+                const bgColors: Record<FlooringType, string> = {
+                  wood: "bg-amber-100 dark:bg-amber-900/30",
+                  carpet: "bg-purple-100 dark:bg-purple-900/30",
+                  tile: "bg-slate-100 dark:bg-slate-800",
+                };
+                const iconColors: Record<FlooringType, string> = {
+                  wood: "text-amber-700 dark:text-amber-400",
+                  carpet: "text-purple-700 dark:text-purple-400",
+                  tile: "text-slate-700 dark:text-slate-400",
+                };
+                
+                return (
+                  <Card 
+                    key={type}
+                    className={cn(
+                      "cursor-pointer transition-all hover-elevate overflow-hidden",
+                      isSelected && "ring-2 ring-primary"
+                    )}
+                    data-testid={`card-type-${type}`}
                   >
-                    Select
-                  </Button>
-                </CardHeader>
-
-                {/* Wood Sub-Types */}
-                {selectedType === "wood" && (
-                  <CardContent className="pt-0 space-y-3">
-                    <Separator />
-                    <div className="grid gap-3">
-                      {(["prefinished", "engineered", "lvp", "unfinished"] as WoodSubType[]).map(subType => (
-                        <WoodSubTypeCard
-                          key={subType}
-                          subType={subType}
-                          isSelected={selectedWoodSubType === subType}
-                          onSelect={() => handleSelectWoodSubType(subType)}
-                        />
-                      ))}
+                    {/* Image Banner */}
+                    <div className="relative h-32 sm:h-40 overflow-hidden">
+                      <img 
+                        src={flooringImages[type]} 
+                        alt={`${type} flooring`}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div className={cn("p-2 rounded-lg", bgColors[type])}>
+                            <Icon className={cn("w-5 h-5", iconColors[type])} />
+                          </div>
+                          <h3 className="text-white font-bold text-lg sm:text-xl capitalize">{type}</h3>
+                        </div>
+                        <Dialog>
+                          <DialogTrigger asChild onClick={(e) => e.stopPropagation()}>
+                            <Button variant="secondary" size="sm" className="gap-1 text-xs">
+                              <Info className="w-3 h-3" />
+                              Learn More
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-md mx-4 sm:mx-auto">
+                            <DialogHeader>
+                              <DialogTitle className="flex items-center gap-2 capitalize">
+                                <Icon className="w-5 h-5" />
+                                {type} Flooring Guide
+                              </DialogTitle>
+                            </DialogHeader>
+                            <div className="space-y-4">
+                              <img 
+                                src={flooringImages[type]} 
+                                alt={`${type} flooring`}
+                                className="w-full h-32 object-cover rounded-lg"
+                              />
+                              <p className="text-sm text-muted-foreground">
+                                {flooringTypeDescriptions[type]}
+                              </p>
+                              <div>
+                                <h4 className="font-semibold text-sm mb-2">Benefits:</h4>
+                                <ul className="space-y-1">
+                                  {flooringBenefits[type].map((benefit, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-sm">
+                                      <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                                      <span>{benefit}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div className="grid grid-cols-1 gap-2 text-sm">
+                                <div><strong>Best for:</strong> {flooringDetails[type].ideal}</div>
+                                <div><strong>Care:</strong> {flooringDetails[type].maintenance}</div>
+                                <div><strong>Lifespan:</strong> {flooringDetails[type].lifespan}</div>
+                              </div>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      </div>
                     </div>
                     
-                    <div className="pt-2">
-                      <Button variant="ghost" className="gap-2 text-muted-foreground p-0 h-auto">
-                        <HelpCircle className="w-4 h-4" />
-                        Still need help?
-                      </Button>
-                    </div>
-                  </CardContent>
-                )}
-              </Card>
+                    <CardContent className="p-3 sm:p-4" onClick={() => handleSelectType(type)}>
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <p className="text-sm text-muted-foreground line-clamp-2">
+                          {flooringTypeDescriptions[type]}
+                        </p>
+                        <Button 
+                          variant={isSelected ? "default" : "outline"}
+                          size="sm"
+                          className="w-full sm:w-auto shrink-0"
+                          data-testid={`button-select-${type}`}
+                        >
+                          {isSelected ? "Selected" : "Select"}
+                        </Button>
+                      </div>
+                    </CardContent>
 
-              {/* Carpet */}
-              <Card 
-                className={cn(
-                  "cursor-pointer transition-all hover-elevate",
-                  selectedType === "carpet" && "ring-2 ring-primary"
-                )}
-                onClick={() => handleSelectType("carpet")}
-                data-testid="card-type-carpet"
-              >
-                <CardHeader className="flex flex-row items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-purple-100 dark:bg-purple-900/30">
-                      <Sofa className="w-6 h-6 text-purple-700 dark:text-purple-400" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-xl">Carpet</CardTitle>
-                      <CardDescription className="mt-1">
-                        {flooringTypeDescriptions.carpet}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <Button 
-                    variant={selectedType === "carpet" ? "default" : "outline"}
-                    data-testid="button-select-carpet"
-                  >
-                    Select
-                  </Button>
-                </CardHeader>
-              </Card>
-
-              {/* Tile */}
-              <Card 
-                className={cn(
-                  "cursor-pointer transition-all hover-elevate",
-                  selectedType === "tile" && "ring-2 ring-primary"
-                )}
-                onClick={() => handleSelectType("tile")}
-                data-testid="card-type-tile"
-              >
-                <CardHeader className="flex flex-row items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800">
-                      <Grid3X3 className="w-6 h-6 text-slate-700 dark:text-slate-400" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-xl">Tile</CardTitle>
-                      <CardDescription className="mt-1">
-                        {flooringTypeDescriptions.tile}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <Button 
-                    variant={selectedType === "tile" ? "default" : "outline"}
-                    data-testid="button-select-tile"
-                  >
-                    Select
-                  </Button>
-                </CardHeader>
-              </Card>
+                    {/* Wood Sub-Types */}
+                    {type === "wood" && isSelected && (
+                      <CardContent className="pt-0 space-y-3 border-t">
+                        <div className="pt-3">
+                          <p className="text-sm font-medium mb-3">Choose your wood type:</p>
+                          <div className="grid gap-3">
+                            {(["prefinished", "engineered", "lvp", "unfinished"] as WoodSubType[]).map(subType => (
+                              <WoodSubTypeCard
+                                key={subType}
+                                subType={subType}
+                                isSelected={selectedWoodSubType === subType}
+                                onSelect={() => handleSelectWoodSubType(subType)}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div className="pt-2">
+                          <Button variant="ghost" className="gap-2 text-muted-foreground p-0 h-auto text-sm">
+                            <HelpCircle className="w-4 h-4" />
+                            Still need help?
+                          </Button>
+                        </div>
+                      </CardContent>
+                    )}
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </ScrollArea>
@@ -271,7 +364,7 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
     <Dialog>
       <div
         className={cn(
-          "flex items-center justify-between gap-4 p-4 rounded-lg border transition-all cursor-pointer",
+          "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-4 rounded-lg border transition-all cursor-pointer",
           "hover-elevate",
           isSelected 
             ? "border-primary bg-primary/5 ring-1 ring-primary" 
@@ -284,15 +377,15 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
         data-testid={`card-subtype-${subType}`}
       >
         <div className="flex-1">
-          <h4 className="font-semibold">{woodSubTypeLabels[subType]} Flooring</h4>
-          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+          <h4 className="font-semibold text-sm sm:text-base">{woodSubTypeLabels[subType]} Flooring</h4>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2">
             {woodSubTypeDescriptions[subType].split('.')[0]}.
           </p>
         </div>
         
         <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
           <DialogTrigger asChild>
-            <Button variant="ghost" size="sm" className="text-muted-foreground">
+            <Button variant="ghost" size="sm" className="text-muted-foreground text-xs sm:text-sm">
               Learn More
             </Button>
           </DialogTrigger>
@@ -309,19 +402,19 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
         </div>
       </div>
       
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-lg mx-4 sm:mx-auto">
         <DialogHeader>
-          <DialogTitle>{woodSubTypeLabels[subType]} Flooring</DialogTitle>
+          <DialogTitle className="text-lg sm:text-xl">{woodSubTypeLabels[subType]} Flooring</DialogTitle>
         </DialogHeader>
-        <div className="prose prose-sm dark:prose-invert">
+        <div className="prose prose-sm dark:prose-invert text-sm">
           <p>{woodSubTypeDescriptions[subType]}</p>
         </div>
-        <div className="flex justify-end gap-2 mt-4">
-          <Button variant="ghost" className="gap-2">
+        <div className="flex flex-col sm:flex-row justify-end gap-2 mt-4">
+          <Button variant="ghost" className="gap-2 text-sm">
             <HelpCircle className="w-4 h-4" />
             Still need help?
           </Button>
-          <Button onClick={onSelect}>
+          <Button onClick={onSelect} className="text-sm">
             Select {woodSubTypeLabels[subType]}
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
