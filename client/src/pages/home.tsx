@@ -26,11 +26,13 @@ import {
   flooringTypeDescriptions, 
   woodSubTypeDescriptions,
   tileSubTypeDescriptions,
+  carpetSubTypeDescriptions,
   type FlooringType,
   type WoodSubType,
   type TileSubType,
+  type CarpetSubType,
 } from "@shared/schema";
-import { woodSubTypeLabels, tileSubTypeLabels } from "@/lib/flooring-textures";
+import { woodSubTypeLabels, tileSubTypeLabels, carpetSubTypeLabels } from "@/lib/flooring-textures";
 import { useAppStore } from "@/lib/project-store";
 import {
   Dialog,
@@ -49,6 +51,17 @@ import glassTileImage from "@assets/stock_images/blue_glass_mosaic_ti_3e069226.j
 import mosaicTileImage from "@assets/stock_images/hexagon_mosaic_tile__4e29dcd0.jpg";
 import lvtTileImage from "@assets/stock_images/luxury_vinyl_tile_fl_e1cff279.jpg";
 import cementTileImage from "@assets/stock_images/cement_encaustic_til_3178e1e4.jpg";
+import nylonCarpetImage from "@assets/stock_images/nylon_carpet_floorin_ab9514fd.jpg";
+import polyesterCarpetImage from "@assets/stock_images/soft_polyester_carpe_59db4943.jpg";
+import olefinCarpetImage from "@assets/stock_images/olefin_polypropylene_48fcfd8b.jpg";
+import woolCarpetImage from "@assets/stock_images/luxury_wool_carpet_n_e14a0b5f.jpg";
+
+const carpetSubTypeImages: Record<CarpetSubType, string> = {
+  nylon: nylonCarpetImage,
+  polyester: polyesterCarpetImage,
+  olefin: olefinCarpetImage,
+  wool: woolCarpetImage,
+};
 
 const tileSubTypeImages: Record<TileSubType, string> = {
   porcelain: porcelainTileImage,
@@ -124,15 +137,14 @@ export default function Home() {
     setSelectedWoodSubType,
     selectedTileSubType,
     setSelectedTileSubType,
+    selectedCarpetSubType,
+    setSelectedCarpetSubType,
     projects,
   } = useAppStore();
 
   const handleSelectType = (type: FlooringType) => {
     setSelectedType(type);
-    if (type !== "wood" && type !== "tile") {
-      // For carpet, go directly to features
-      navigate("/flow/features");
-    }
+    // All types now have sub-types - don't navigate yet
   };
 
   const handleSelectWoodSubType = (subType: WoodSubType) => {
@@ -142,6 +154,11 @@ export default function Home() {
 
   const handleSelectTileSubType = (subType: TileSubType) => {
     setSelectedTileSubType(subType);
+    navigate("/flow/features");
+  };
+
+  const handleSelectCarpetSubType = (subType: CarpetSubType) => {
+    setSelectedCarpetSubType(subType);
     navigate("/flow/features");
   };
 
@@ -394,6 +411,32 @@ export default function Home() {
                         </div>
                       </CardContent>
                     )}
+
+                    {/* Carpet Sub-Types */}
+                    {type === "carpet" && isSelected && (
+                      <CardContent className="pt-0 space-y-3 border-t">
+                        <div className="pt-3">
+                          <p className="text-sm font-medium mb-3">Choose your carpet fiber:</p>
+                          <div className="grid gap-3">
+                            {(["nylon", "polyester", "olefin", "wool"] as CarpetSubType[]).map(subType => (
+                              <CarpetSubTypeCard
+                                key={subType}
+                                subType={subType}
+                                isSelected={selectedCarpetSubType === subType}
+                                onSelect={() => handleSelectCarpetSubType(subType)}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div className="pt-2">
+                          <Button variant="ghost" className="gap-2 text-muted-foreground p-0 h-auto text-sm">
+                            <HelpCircle className="w-4 h-4" />
+                            Still need help?
+                          </Button>
+                        </div>
+                      </CardContent>
+                    )}
                   </Card>
                 );
               })}
@@ -551,6 +594,89 @@ function TileSubTypeCard({ subType, isSelected, onSelect }: TileSubTypeCardProps
           </Button>
           <Button onClick={onSelect} className="text-sm">
             Select {tileSubTypeLabels[subType]}
+            <ChevronRight className="w-4 h-4 ml-1" />
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface CarpetSubTypeCardProps {
+  subType: CarpetSubType;
+  isSelected: boolean;
+  onSelect: () => void;
+}
+
+function CarpetSubTypeCard({ subType, isSelected, onSelect }: CarpetSubTypeCardProps) {
+  return (
+    <Dialog>
+      <div
+        className={cn(
+          "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-4 rounded-lg border transition-all cursor-pointer",
+          "hover-elevate",
+          isSelected 
+            ? "border-primary bg-primary/5 ring-1 ring-primary" 
+            : "border-border bg-card"
+        )}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect();
+        }}
+        data-testid={`card-carpet-subtype-${subType}`}
+      >
+        <div className="flex items-center gap-3 flex-1">
+          <img 
+            src={carpetSubTypeImages[subType]} 
+            alt={carpetSubTypeLabels[subType]}
+            className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0"
+          />
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-sm sm:text-base">{carpetSubTypeLabels[subType]} Carpet</h4>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2">
+              {carpetSubTypeDescriptions[subType].split('.')[0]}.
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <DialogTrigger asChild>
+            <Button variant="ghost" size="sm" className="text-muted-foreground text-xs sm:text-sm">
+              Learn More
+            </Button>
+          </DialogTrigger>
+          <Button 
+            variant={isSelected ? "default" : "outline"} 
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect();
+            }}
+          >
+            Select
+          </Button>
+        </div>
+      </div>
+      
+      <DialogContent className="max-w-lg mx-4 sm:mx-auto">
+        <DialogHeader>
+          <DialogTitle className="text-lg sm:text-xl">{carpetSubTypeLabels[subType]} Carpet</DialogTitle>
+        </DialogHeader>
+        <img 
+          src={carpetSubTypeImages[subType]} 
+          alt={carpetSubTypeLabels[subType]}
+          className="w-full h-40 object-cover rounded-lg"
+        />
+        <div className="prose prose-sm dark:prose-invert text-sm">
+          <p>{carpetSubTypeDescriptions[subType]}</p>
+        </div>
+        <div className="flex flex-col sm:flex-row justify-end gap-2 mt-4">
+          <Button variant="ghost" className="gap-2 text-sm">
+            <HelpCircle className="w-4 h-4" />
+            Still need help?
+          </Button>
+          <Button onClick={onSelect} className="text-sm">
+            Select {carpetSubTypeLabels[subType]}
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
         </div>

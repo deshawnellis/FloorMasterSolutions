@@ -40,6 +40,10 @@ export type WoodSubType = typeof woodSubTypes[number];
 export const tileSubTypes = ["porcelain", "ceramic", "natural-stone", "glass", "mosaic", "lvt", "cement"] as const;
 export type TileSubType = typeof tileSubTypes[number];
 
+// Carpet sub-types (fiber types - most important choice for customers)
+export const carpetSubTypes = ["nylon", "polyester", "olefin", "wool"] as const;
+export type CarpetSubType = typeof carpetSubTypes[number];
+
 // Flooring texture categories by type
 export const flooringCategories = [
   // Wood - Prefinished
@@ -81,6 +85,7 @@ export interface FlooringTexture {
   type: FlooringType;
   subType?: WoodSubType;
   tileSubType?: TileSubType;
+  carpetSubType?: CarpetSubType;
   category: string;
   previewUrl: string;
   textureUrl: string;
@@ -109,6 +114,13 @@ export const tileSubTypeDescriptions: Record<TileSubType, string> = {
   mosaic: "Small tiles on mesh sheets for creating patterns. Great for showers and accent areas. Includes penny round, hexagon, and marble mosaic options.",
   lvt: "Luxury Vinyl Tile is waterproof, softer underfoot, and mimics stone or wood looks. Available in rigid core (SPC) and flexible options.",
   cement: "Handmade encaustic tiles with bold, colorful patterns. Perfect for creating statement floors with unique artistic designs.",
+};
+
+export const carpetSubTypeDescriptions: Record<CarpetSubType, string> = {
+  nylon: "The most durable carpet fiber, excellent for high-traffic areas. Great for homes with kids and pets. Resistant to crushing and matting, with superior resilience that bounces back after heavy use.",
+  polyester: "Very soft and comfortable underfoot at an affordable price. Perfect for bedrooms and low-traffic areas. Offers excellent stain resistance and vibrant color options.",
+  olefin: "Also known as polypropylene, this fiber is extremely stain-resistant and ideal for basements and outdoor areas. Resists moisture, mold, and mildew. Budget-friendly option.",
+  wool: "Natural, luxurious fiber that offers exceptional softness and durability. Naturally flame-resistant and eco-friendly. Premium choice with timeless elegance and superior insulation.",
 };
 
 export interface FlooringSettings {

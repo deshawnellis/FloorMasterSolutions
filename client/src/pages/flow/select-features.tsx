@@ -18,12 +18,14 @@ import {
   getTexturesByType, 
   getTexturesBySubType,
   getTexturesByTileSubType,
+  getTexturesByCarpetSubType,
   flooringTypeLabels,
   woodSubTypeLabels,
   tileSubTypeLabels,
+  carpetSubTypeLabels,
   categoryLabels,
 } from "@/lib/flooring-textures";
-import type { FlooringTexture, FlooringType, WoodSubType, TileSubType } from "@shared/schema";
+import type { FlooringTexture, FlooringType, WoodSubType, TileSubType, CarpetSubType } from "@shared/schema";
 
 const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
   wood: Layers,
@@ -39,6 +41,7 @@ export default function SelectFeatures() {
     selectedType, 
     selectedWoodSubType, 
     selectedTileSubType,
+    selectedCarpetSubType,
     selectedTexture,
     setSelectedTexture,
     plankWidth,
@@ -59,7 +62,9 @@ export default function SelectFeatures() {
     ? getTexturesBySubType(selectedWoodSubType)
     : selectedType === "tile" && selectedTileSubType
       ? getTexturesByTileSubType(selectedTileSubType)
-      : getTexturesByType(selectedType);
+      : selectedType === "carpet" && selectedCarpetSubType
+        ? getTexturesByCarpetSubType(selectedCarpetSubType)
+        : getTexturesByType(selectedType);
 
   const texturesByCategory = textures.reduce((acc, texture) => {
     const cat = texture.category;

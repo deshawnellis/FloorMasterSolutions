@@ -26,18 +26,31 @@ FloorVision is a **100% local** wood flooring visualizer app inspired by Floor M
    - **Unfinished**: Customize with your own stain
    - **Engineered**: Stable plywood core construction
    - **LVP**: Luxury Vinyl Plank - waterproof and durable
-7. **35+ Flooring Options**:
+7. **Tile Sub-Types** (7 categories):
+   - **Porcelain**: Dense, durable, water-resistant
+   - **Ceramic**: Lighter, affordable, versatile
+   - **Natural Stone**: Marble, granite, travertine, slate
+   - **Glass**: Modern, reflective for backsplashes
+   - **Mosaic**: Small tiles for intricate patterns
+   - **LVT**: Luxury Vinyl Tile - waterproof
+   - **Cement**: Encaustic tiles with bold patterns
+8. **Carpet Sub-Types** (by fiber - the most important choice):
+   - **Nylon**: Most durable, great for high-traffic areas
+   - **Polyester**: Very soft, affordable, perfect for bedrooms
+   - **Olefin**: Stain-resistant, ideal for basements
+   - **Wool**: Natural, luxurious, premium choice
+9. **90+ Flooring Options**:
    - **Wood** (20 options): Oak, Maple, Walnut, Hickory across all sub-types
-   - **Tile** (12 options): Ceramic, Porcelain, Marble, Slate, Terracotta
-   - **Carpet** (9 options): Plush, Berber, Frieze, Pattern styles
-8. **Educational Content**: Descriptions for each flooring type explaining benefits
-9. **Interactive Controls**: 
+   - **Tile** (50+ options): All tile sub-types with multiple colors/styles
+   - **Carpet** (20+ options): All fiber types with various styles (plush, berber, frieze, pattern)
+10. **Educational Content**: Descriptions for each flooring type explaining benefits
+11. **Interactive Controls**: 
    - Wood: Plank width (3-8"), direction, finish
    - Tile: Tile size (6-24"), finish
    - Carpet: Uniform pattern application
-10. **Before/After Comparison**: Slider to compare original vs flooring applied
-11. **Contractor Mode**: Save multiple projects and rooms
-12. **PDF Proposals**: Generate professional flooring proposals
+12. **Before/After Comparison**: Slider to compare original vs flooring applied
+13. **Contractor Mode**: Save multiple projects and rooms
+14. **PDF Proposals**: Generate professional flooring proposals
 
 ## Project Structure
 ```
@@ -81,8 +94,10 @@ shared/
 1. **Landing Page** - Public page with hero, features, login/join buttons
 2. **Home (LET'S DESIGN)** - Select flooring type (Wood/Carpet/Tile)
    - Wood expands to show sub-types: Prefinished, Engineered, LVP, Unfinished
-   - Each sub-type has detailed explanation modal with educational content
-3. **Select Features** - Choose texture and customize settings
+   - Tile expands to show sub-types: Porcelain, Ceramic, Natural Stone, Glass, Mosaic, LVT, Cement
+   - Carpet expands to show fiber types: Nylon, Polyester, Olefin, Wool
+   - Each sub-type has image thumbnails and "Learn More" dialog with educational content
+3. **Select Features** - Choose texture and customize settings (filtered by selected sub-type)
 4. **Upload Photo** - Drag-and-drop or camera capture
 5. **Summary** - Review all selections before visualization with edit options
 6. **Visualizer** - AI floor detection and live preview
@@ -118,6 +133,13 @@ The app runs on port 5000.
 - Left sidebar for projects in Contractor mode
 
 ## Recent Changes
+- **December 10, 2025**: Added comprehensive sub-type selection for all flooring types
+  - Added 7 Tile Sub-Types with stock images and educational content
+  - Added 4 Carpet Sub-Types (fiber types) with stock images and educational content
+  - Expanded texture library to 90+ options across all sub-types
+  - Each sub-type has "Learn More" dialog with detailed descriptions
+  - Textures filter by selected sub-type on features page
+  - Summary page displays selected sub-type for all flooring types
 - **December 10, 2025**: Added Summary and Contractors pages
   - Created Summary page showing all selections before visualization
   - Edit buttons allow modifying individual selections

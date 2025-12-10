@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Project, Room, FlooringSettings, FlooringTexture, FlooringType, WoodSubType, TileSubType } from "@shared/schema";
+import type { Project, Room, FlooringSettings, FlooringTexture, FlooringType, WoodSubType, TileSubType, CarpetSubType } from "@shared/schema";
 
 interface AppState {
   // Mode
@@ -15,6 +15,9 @@ interface AppState {
   
   selectedTileSubType: TileSubType | null;
   setSelectedTileSubType: (subType: TileSubType | null) => void;
+  
+  selectedCarpetSubType: CarpetSubType | null;
+  setSelectedCarpetSubType: (subType: CarpetSubType | null) => void;
   
   uploadedImage: string | null;
   setUploadedImage: (image: string | null) => void;
@@ -92,6 +95,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     selectedType: type, 
     selectedWoodSubType: null,
     selectedTileSubType: null,
+    selectedCarpetSubType: null,
     selectedFlooringType: type || "wood",
   }),
   
@@ -100,6 +104,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   
   selectedTileSubType: null,
   setSelectedTileSubType: (subType) => set({ selectedTileSubType: subType }),
+  
+  selectedCarpetSubType: null,
+  setSelectedCarpetSubType: (subType) => set({ selectedCarpetSubType: subType }),
   
   uploadedImage: null,
   setUploadedImage: (image) => set({ 
