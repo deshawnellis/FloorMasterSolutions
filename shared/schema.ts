@@ -36,6 +36,10 @@ export type FlooringType = typeof flooringTypes[number];
 export const woodSubTypes = ["prefinished", "unfinished", "engineered", "lvp"] as const;
 export type WoodSubType = typeof woodSubTypes[number];
 
+// Tile sub-types
+export const tileSubTypes = ["porcelain", "ceramic", "natural-stone", "glass", "mosaic", "lvt", "cement"] as const;
+export type TileSubType = typeof tileSubTypes[number];
+
 // Flooring texture categories by type
 export const flooringCategories = [
   // Wood - Prefinished
@@ -76,7 +80,8 @@ export interface FlooringTexture {
   name: string;
   type: FlooringType;
   subType?: WoodSubType;
-  category: typeof flooringCategories[number];
+  tileSubType?: TileSubType;
+  category: string;
   previewUrl: string;
   textureUrl: string;
   description?: string;
@@ -94,6 +99,16 @@ export const woodSubTypeDescriptions: Record<WoodSubType, string> = {
   unfinished: "Unfinished wood gives you complete control over the final look. Sand and stain to your exact color preferences for a seamless, customized appearance.",
   engineered: "Engineered flooring has a real hardwood top layer with plywood backing for stability. More resistant to moisture and temperature changes than solid wood.",
   lvp: "Luxury Vinyl Plank (LVP) is durable, waterproof, and scratch-resistant. Mimics the look of real wood at a more affordable price with less maintenance.",
+};
+
+export const tileSubTypeDescriptions: Record<TileSubType, string> = {
+  porcelain: "Dense, durable, and water-resistant tile ideal for floors, kitchens, bathrooms, and high-traffic areas. Available in matte, polished, stone-look, and wood-look finishes.",
+  ceramic: "Lighter and more affordable than porcelain. Great for walls and light floor traffic. Available in glossy, matte, subway, and patterned styles.",
+  "natural-stone": "Real stone cut into tile including marble, granite, travertine, limestone, and slate. Premium, unique patterns with natural veining. Requires sealing.",
+  glass: "Modern, reflective tile perfect for walls and backsplashes. Available in subway, mosaic, frosted, and mixed stone-glass blends.",
+  mosaic: "Small tiles on mesh sheets for creating patterns. Great for showers and accent areas. Includes penny round, hexagon, and marble mosaic options.",
+  lvt: "Luxury Vinyl Tile is waterproof, softer underfoot, and mimics stone or wood looks. Available in rigid core (SPC) and flexible options.",
+  cement: "Handmade encaustic tiles with bold, colorful patterns. Perfect for creating statement floors with unique artistic designs.",
 };
 
 export interface FlooringSettings {

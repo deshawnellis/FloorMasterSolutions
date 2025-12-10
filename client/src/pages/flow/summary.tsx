@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 import { useAppStore } from "@/lib/project-store";
 import { useAuth } from "@/hooks/useAuth";
 import { WoodTexturePreview } from "@/components/wood-texture-preview";
-import { flooringTypeLabels, woodSubTypeLabels } from "@/lib/flooring-textures";
+import { flooringTypeLabels, woodSubTypeLabels, tileSubTypeLabels } from "@/lib/flooring-textures";
 import type { FlooringType } from "@shared/schema";
 
 const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
@@ -42,6 +42,7 @@ export default function Summary() {
   const { 
     selectedType, 
     selectedWoodSubType, 
+    selectedTileSubType,
     selectedTexture,
     uploadedImage,
     plankWidth,
@@ -181,7 +182,9 @@ export default function Summary() {
                       <p className="font-medium capitalize">
                         {selectedType === "wood" && selectedWoodSubType
                           ? `${woodSubTypeLabels[selectedWoodSubType]} Wood`
-                          : selectedType ? flooringTypeLabels[selectedType] : "Not selected"
+                          : selectedType === "tile" && selectedTileSubType
+                            ? `${tileSubTypeLabels[selectedTileSubType]} Tile`
+                            : selectedType ? flooringTypeLabels[selectedType] : "Not selected"
                         }
                       </p>
                     </div>

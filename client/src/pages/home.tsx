@@ -25,10 +25,12 @@ import { cn } from "@/lib/utils";
 import { 
   flooringTypeDescriptions, 
   woodSubTypeDescriptions,
+  tileSubTypeDescriptions,
   type FlooringType,
   type WoodSubType,
+  type TileSubType,
 } from "@shared/schema";
-import { woodSubTypeLabels } from "@/lib/flooring-textures";
+import { woodSubTypeLabels, tileSubTypeLabels } from "@/lib/flooring-textures";
 import { useAppStore } from "@/lib/project-store";
 import {
   Dialog,
@@ -40,6 +42,23 @@ import {
 import woodFloorImage from "@assets/stock_images/beautiful_hardwood_o_9d785241.jpg";
 import tileFloorImage from "@assets/stock_images/elegant_ceramic_tile_3e7a502b.jpg";
 import carpetFloorImage from "@assets/stock_images/soft_plush_carpet_fl_368f772d.jpg";
+import porcelainTileImage from "@assets/stock_images/polished_porcelain_f_8fd93ce6.jpg";
+import ceramicTileImage from "@assets/stock_images/white_ceramic_subway_1c7ad42e.jpg";
+import naturalStoneImage from "@assets/stock_images/natural_marble_stone_ff13dd9e.jpg";
+import glassTileImage from "@assets/stock_images/blue_glass_mosaic_ti_3e069226.jpg";
+import mosaicTileImage from "@assets/stock_images/hexagon_mosaic_tile__4e29dcd0.jpg";
+import lvtTileImage from "@assets/stock_images/luxury_vinyl_tile_fl_e1cff279.jpg";
+import cementTileImage from "@assets/stock_images/cement_encaustic_til_3178e1e4.jpg";
+
+const tileSubTypeImages: Record<TileSubType, string> = {
+  porcelain: porcelainTileImage,
+  ceramic: ceramicTileImage,
+  "natural-stone": naturalStoneImage,
+  glass: glassTileImage,
+  mosaic: mosaicTileImage,
+  lvt: lvtTileImage,
+  cement: cementTileImage,
+};
 
 const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
   wood: Layers,
@@ -103,19 +122,26 @@ export default function Home() {
     setSelectedType, 
     selectedWoodSubType, 
     setSelectedWoodSubType,
+    selectedTileSubType,
+    setSelectedTileSubType,
     projects,
   } = useAppStore();
 
   const handleSelectType = (type: FlooringType) => {
     setSelectedType(type);
-    if (type !== "wood") {
-      // For tile and carpet, go directly to features
+    if (type !== "wood" && type !== "tile") {
+      // For carpet, go directly to features
       navigate("/flow/features");
     }
   };
 
   const handleSelectWoodSubType = (subType: WoodSubType) => {
     setSelectedWoodSubType(subType);
+    navigate("/flow/features");
+  };
+
+  const handleSelectTileSubType = (subType: TileSubType) => {
+    setSelectedTileSubType(subType);
     navigate("/flow/features");
   };
 
@@ -342,6 +368,32 @@ export default function Home() {
                         </div>
                       </CardContent>
                     )}
+
+                    {/* Tile Sub-Types */}
+                    {type === "tile" && isSelected && (
+                      <CardContent className="pt-0 space-y-3 border-t">
+                        <div className="pt-3">
+                          <p className="text-sm font-medium mb-3">Choose your tile type:</p>
+                          <div className="grid gap-3">
+                            {(["porcelain", "ceramic", "natural-stone", "glass", "mosaic", "lvt", "cement"] as TileSubType[]).map(subType => (
+                              <TileSubTypeCard
+                                key={subType}
+                                subType={subType}
+                                isSelected={selectedTileSubType === subType}
+                                onSelect={() => handleSelectTileSubType(subType)}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div className="pt-2">
+                          <Button variant="ghost" className="gap-2 text-muted-foreground p-0 h-auto text-sm">
+                            <HelpCircle className="w-4 h-4" />
+                            Still need help?
+                          </Button>
+                        </div>
+                      </CardContent>
+                    )}
                   </Card>
                 );
               })}
@@ -416,6 +468,89 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
           </Button>
           <Button onClick={onSelect} className="text-sm">
             Select {woodSubTypeLabels[subType]}
+            <ChevronRight className="w-4 h-4 ml-1" />
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface TileSubTypeCardProps {
+  subType: TileSubType;
+  isSelected: boolean;
+  onSelect: () => void;
+}
+
+function TileSubTypeCard({ subType, isSelected, onSelect }: TileSubTypeCardProps) {
+  return (
+    <Dialog>
+      <div
+        className={cn(
+          "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-4 rounded-lg border transition-all cursor-pointer",
+          "hover-elevate",
+          isSelected 
+            ? "border-primary bg-primary/5 ring-1 ring-primary" 
+            : "border-border bg-card"
+        )}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect();
+        }}
+        data-testid={`card-tile-subtype-${subType}`}
+      >
+        <div className="flex items-center gap-3 flex-1">
+          <img 
+            src={tileSubTypeImages[subType]} 
+            alt={tileSubTypeLabels[subType]}
+            className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0"
+          />
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-sm sm:text-base">{tileSubTypeLabels[subType]} Tile</h4>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2">
+              {tileSubTypeDescriptions[subType].split('.')[0]}.
+            </p>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <DialogTrigger asChild>
+            <Button variant="ghost" size="sm" className="text-muted-foreground text-xs sm:text-sm">
+              Learn More
+            </Button>
+          </DialogTrigger>
+          <Button 
+            variant={isSelected ? "default" : "outline"} 
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect();
+            }}
+          >
+            Select
+          </Button>
+        </div>
+      </div>
+      
+      <DialogContent className="max-w-lg mx-4 sm:mx-auto">
+        <DialogHeader>
+          <DialogTitle className="text-lg sm:text-xl">{tileSubTypeLabels[subType]} Tile</DialogTitle>
+        </DialogHeader>
+        <img 
+          src={tileSubTypeImages[subType]} 
+          alt={tileSubTypeLabels[subType]}
+          className="w-full h-40 object-cover rounded-lg"
+        />
+        <div className="prose prose-sm dark:prose-invert text-sm">
+          <p>{tileSubTypeDescriptions[subType]}</p>
+        </div>
+        <div className="flex flex-col sm:flex-row justify-end gap-2 mt-4">
+          <Button variant="ghost" className="gap-2 text-sm">
+            <HelpCircle className="w-4 h-4" />
+            Still need help?
+          </Button>
+          <Button onClick={onSelect} className="text-sm">
+            Select {tileSubTypeLabels[subType]}
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
         </div>

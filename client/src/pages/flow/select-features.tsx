@@ -17,11 +17,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { 
   getTexturesByType, 
   getTexturesBySubType,
+  getTexturesByTileSubType,
   flooringTypeLabels,
   woodSubTypeLabels,
+  tileSubTypeLabels,
   categoryLabels,
 } from "@/lib/flooring-textures";
-import type { FlooringTexture, FlooringType, WoodSubType } from "@shared/schema";
+import type { FlooringTexture, FlooringType, WoodSubType, TileSubType } from "@shared/schema";
 
 const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
   wood: Layers,
@@ -36,6 +38,7 @@ export default function SelectFeatures() {
   const { 
     selectedType, 
     selectedWoodSubType, 
+    selectedTileSubType,
     selectedTexture,
     setSelectedTexture,
     plankWidth,
@@ -54,7 +57,9 @@ export default function SelectFeatures() {
 
   const textures = selectedType === "wood" && selectedWoodSubType
     ? getTexturesBySubType(selectedWoodSubType)
-    : getTexturesByType(selectedType);
+    : selectedType === "tile" && selectedTileSubType
+      ? getTexturesByTileSubType(selectedTileSubType)
+      : getTexturesByType(selectedType);
 
   const texturesByCategory = textures.reduce((acc, texture) => {
     const cat = texture.category;

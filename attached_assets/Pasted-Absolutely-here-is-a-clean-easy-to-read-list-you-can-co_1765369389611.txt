@@ -1,0 +1,279 @@
+Absolutely — here is a clean, easy-to-read list you can copy/paste into your AI builder app.
+It includes:
+✔️ All major tile categories
+✔️ Sub-types
+✔️ Sizes, colors, finishes, patterns
+✔️ Short explanations
+✔️ Suggested photos to show
+✔️ A clear order flow for your flooring-picking tool
+
+⸻
+
+✅ MASTER LIST: TILE TYPES + DESCRIPTIONS + PHOTO IDEAS
+
+⸻
+
+1. Porcelain Tile
+
+What it is: Dense, durable, water-resistant tile good for floors, kitchens, bathrooms, and high-traffic areas.
+Photo ideas: Close-up texture, matte, polished, marble-look porcelain.
+
+Sub-types
+	•	Matte Porcelain — non-slip, natural look
+	•	Polished Porcelain — shiny, modern
+	•	Stone-Look Porcelain — mimics marble, granite, limestone
+	•	Wood-Look Porcelain — looks like hardwood
+	•	Concrete-Look Porcelain — industrial modern
+	•	Textured/Grip Porcelain — outdoor or wet areas
+	•	Large-format Porcelain (24x48, 30x60, etc.) — seamless look
+
+⸻
+
+2. Ceramic Tile
+
+What it is: Lighter and more affordable than porcelain. Good for walls, light floors.
+Photo ideas: Glossy subway tiles, colored ceramics.
+
+Sub-types
+	•	Glossy Ceramic Wall Tile
+	•	Matte Ceramic Tile
+	•	Subway Tile (3x6, 4x12)
+	•	Patterned Ceramic Tile (encaustic look)
+
+⸻
+
+3. Natural Stone Tile
+
+What it is: Real stone cut into tile. Premium, unique, must be sealed.
+Photo ideas: Natural veining, polished vs. honed finishes.
+
+Sub-types
+	•	Marble — elegant, veining
+	•	Granite — strong, speckled
+	•	Travertine — warm, earthy
+	•	Limestone — soft, neutral tones
+	•	Slate — dark, textured
+	•	Quartzite — strong with natural patterns
+	•	Pebble/Mosaic Stone — spa-style floors
+
+⸻
+
+4. Glass Tile
+
+What it is: Modern, reflective tile mostly for walls and backsplashes.
+Photo ideas: Blue glass, iridescent glass mosaics.
+
+Sub-types
+	•	Glass Subway Tile
+	•	Glass Mosaic Sheets
+	•	Frosted Glass Tiles
+	•	Mixed Stone + Glass Blends
+
+⸻
+
+5. Mosaic Tile
+
+What it is: Small tiles on mesh sheets for patterns. Great for showers and accents.
+Photo ideas: Hex mosaics, penny rounds.
+
+Sub-types
+	•	Penny Round
+	•	Hexagon Mosaic
+	•	Square Mosaic
+	•	Mixed Material Mosaic
+	•	Marble Mosaic
+
+⸻
+
+6. Luxury Vinyl Tile (LVT)
+
+What it is: Waterproof, wood-look, softer underfoot.
+Photo ideas: Wood plank vinyl, stone-look vinyl.
+
+Sub-types
+	•	Rigid Core (SPC)
+	•	Flexible LVT
+	•	Stone-look LVT
+	•	Wood-look LVT
+
+⸻
+
+7. Quarry Tile
+
+What it is: Unglazed, very durable red/brown tile good for commercial kitchens.
+Photo ideas: Rustic red tones.
+
+⸻
+
+8. Cement / Encaustic Tile
+
+What it is: Handmade, bold patterns.
+Photo ideas: Black and white patterns.
+
+⸻
+
+✅ TILE SIZE OPTIONS
+
+Include selectable options:
+
+Standard Sizes
+	•	12x12
+	•	18x18
+	•	24x24
+	•	24x48
+	•	6x24 (wood-look)
+	•	8x48 (wood-look)
+	•	Mosaics (1x1, 2x2, penny round, hex)
+	•	Wall tile sizes: 3x6, 4x12, 6x18
+
+⸻
+
+✅ COLOR OPTIONS
+
+(Show example photos)
+	•	White
+	•	Cream / Beige
+	•	Gray (light, medium, charcoal)
+	•	Black
+	•	Brown / Walnut
+	•	Tan / Sand
+	•	Blue
+	•	Green
+	•	Marble White w/ Gray Veins
+	•	Marble Black w/ White Veins
+	•	Mixed / Patterned
+
+⸻
+
+✅ FINISH OPTIONS
+	•	Matte (soft, non-slip)
+	•	Polished (glossy, reflective)
+	•	Honed (smooth stone)
+	•	Textured (grip, natural feel)
+	•	Satin
+
+⸻
+
+✅ PATTERN OPTIONS
+
+(Show diagrams)
+	•	Straight Lay
+	•	Brick / Offset
+	•	Herringbone
+	•	Chevron
+	•	Diagonal
+	•	Basketweave
+	•	Versailles Pattern
+
+⸻
+
+✅ FULL ORDER FLOW (FOR YOUR AI BUILDER APP)
+
+Copy/paste this into your workflow builder:
+
+⸻
+
+STEP 1 — Ask for Room Type
+
+“Which room are you choosing tile for?”
+	•	Kitchen
+	•	Bathroom
+	•	Shower
+	•	Living Room
+	•	Basement
+	•	Outdoor
+	•	Commercial Space
+
+⸻
+
+STEP 2 — Ask for Tile Category
+
+“Choose your tile type:”
+	•	Porcelain
+	•	Ceramic
+	•	Natural Stone
+	•	Glass
+	•	Mosaic
+	•	LVT
+	•	Cement Tile
+
+Show examples with photos.
+
+⸻
+
+STEP 3 — Ask for Style / Looks
+
+“What style do you like?”
+	•	Wood-Look
+	•	Marble-Look
+	•	Concrete-Look
+	•	Stone-Look
+	•	Patterned
+	•	Solid Color
+	•	Textured
+
+⸻
+
+STEP 4 — Ask for Size
+
+“Select your tile size:”
+(list sizes above)
+
+⸻
+
+STEP 5 — Ask for Color
+
+“Choose your color:”
+(show swatches + real tile photos)
+
+⸻
+
+STEP 6 — Ask for Finish
+
+“Pick a finish:”
+	•	Matte
+	•	Polished
+	•	Textured
+	•	Satin
+
+⸻
+
+STEP 7 — Show Pattern Options
+
+Show diagrams of layout patterns.
+
+⸻
+
+STEP 8 — Upload Room Photo (Optional)
+
+“Would you like to see this tile in your room?”
+(Your app will apply visualization)
+
+⸻
+
+STEP 9 — Quote Summary
+
+Display:
+	•	Tile type
+	•	Style/look
+	•	Size
+	•	Color
+	•	Finish
+	•	Pattern
+	•	Estimated sqft
+	•	Price range
+
+⸻
+
+STEP 10 — Contact / Book Appointment
+
+“Would you like a free measurement or sample?”
+
+⸻
+
+If you want, I can also:
+✅ Format this as JSON for your AI builder
+✅ Turn it into a copy/paste script
+✅ Add all the photo tags for automatic image generation
+
+Just tell me how you want it exported.
