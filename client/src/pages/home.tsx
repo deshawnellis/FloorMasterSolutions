@@ -55,6 +55,17 @@ import nylonCarpetImage from "@assets/stock_images/nylon_carpet_floorin_ab9514fd
 import polyesterCarpetImage from "@assets/stock_images/soft_polyester_carpe_59db4943.jpg";
 import olefinCarpetImage from "@assets/stock_images/olefin_polypropylene_48fcfd8b.jpg";
 import woolCarpetImage from "@assets/stock_images/luxury_wool_carpet_n_e14a0b5f.jpg";
+import prefinishedWoodImage from "@assets/stock_images/prefinished_hardwood_b3b925fa.jpg";
+import unfinishedWoodImage from "@assets/stock_images/unfinished_raw_hardw_9ea263b4.jpg";
+import engineeredWoodImage from "@assets/stock_images/engineered_hardwood__3022b39f.jpg";
+import lvpWoodImage from "@assets/stock_images/luxury_vinyl_plank_l_71d7ef0e.jpg";
+
+const woodSubTypeImages: Record<WoodSubType, string> = {
+  prefinished: prefinishedWoodImage,
+  unfinished: unfinishedWoodImage,
+  engineered: engineeredWoodImage,
+  lvp: lvpWoodImage,
+};
 
 const carpetSubTypeImages: Record<CarpetSubType, string> = {
   nylon: nylonCarpetImage,
@@ -459,7 +470,7 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
     <Dialog>
       <div
         className={cn(
-          "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 sm:p-4 rounded-lg border transition-all cursor-pointer",
+          "flex flex-col sm:flex-row sm:items-center gap-3 p-3 sm:p-4 rounded-lg border transition-all cursor-pointer",
           "hover-elevate",
           isSelected 
             ? "border-primary bg-primary/5 ring-1 ring-primary" 
@@ -471,14 +482,22 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
         }}
         data-testid={`card-subtype-${subType}`}
       >
-        <div className="flex-1">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden flex-shrink-0">
+          <img 
+            src={woodSubTypeImages[subType]} 
+            alt={`${woodSubTypeLabels[subType]} wood flooring`}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        
+        <div className="flex-1 min-w-0">
           <h4 className="font-semibold text-sm sm:text-base">{woodSubTypeLabels[subType]} Flooring</h4>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2">
             {woodSubTypeDescriptions[subType].split('.')[0]}.
           </p>
         </div>
         
-        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
           <DialogTrigger asChild>
             <Button variant="ghost" size="sm" className="text-muted-foreground text-xs sm:text-sm">
               Learn More
@@ -501,6 +520,13 @@ function WoodSubTypeCard({ subType, isSelected, onSelect }: WoodSubTypeCardProps
         <DialogHeader>
           <DialogTitle className="text-lg sm:text-xl">{woodSubTypeLabels[subType]} Flooring</DialogTitle>
         </DialogHeader>
+        <div className="w-full h-40 rounded-md overflow-hidden mb-4">
+          <img 
+            src={woodSubTypeImages[subType]} 
+            alt={`${woodSubTypeLabels[subType]} wood flooring`}
+            className="w-full h-full object-cover"
+          />
+        </div>
         <div className="prose prose-sm dark:prose-invert text-sm">
           <p>{woodSubTypeDescriptions[subType]}</p>
         </div>
