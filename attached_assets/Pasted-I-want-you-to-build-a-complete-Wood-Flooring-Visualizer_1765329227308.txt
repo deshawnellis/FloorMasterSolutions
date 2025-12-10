@@ -1,0 +1,111 @@
+I want you to build a complete **Wood Flooring Visualizer App** using ONLY free, local AI models. Do NOT use OpenAI, do NOT request or require any API keys, and do NOT send images to any external API. Everything must run locally on the device.
+
+==========================================
+APP PURPOSE
+==========================================
+Users upload a photo of a room and preview different wood flooring options. The app detects the floor using a local AI model and applies flooring textures realistically.
+
+==========================================
+TECH STACK (FREE ONLY)
+==========================================
+Use:
+- React Native (or Expo)
+- ONNX Runtime (onnxruntime-react-native)
+- Meta Segment Anything Model (SAM) in ONNX format
+- react-native-image-picker for photo uploads
+- react-native-paper for UI components
+- react-navigation for screen flow
+
+No paid APIs.
+No cloud.
+No OpenAI.
+No API keys.
+
+==========================================
+CORE FEATURES TO BUILD
+==========================================
+1. Upload or take a room photo
+2. Local AI floor detection using SAM
+3. Manual mask refinement (brush / erase)
+4. Replace the floor with wood textures
+5. Maintain shadows + lighting + perspective
+6. Change plank direction, width, and style
+7. Before / After comparison slider
+8. Save or export the edited image
+9. Contractor mode:
+   - Save multiple projects
+   - Add notes
+   - Export a simple proposal PDF
+
+==========================================
+FLOOR SEGMENTATION REQUIREMENTS
+==========================================
+Use SAM locally:
+- Load sam_vit_h.onnx from /models
+- Process the uploaded image
+- Output a binary mask for the floor
+- Provide editable mask controls
+
+==========================================
+TEXTURE APPLICATION
+==========================================
+Write a blending function that:
+- Warps texture into floor perspective
+- Blends shadows from original image
+- Keeps lighting consistent
+- Uses mask to apply flooring only to floor area
+
+==========================================
+PROJECT STRUCTURE
+==========================================
+Create:
+
+/assets
+  /textures
+  /icons
+
+/models
+  sam_vit_h.onnx
+
+/src
+  /components
+    FloorMaskEditor.js
+    TextureSelector.js
+    BeforeAfterSlider.js
+  /screens
+    HomeScreen.js
+    UploadScreen.js
+    EditorScreen.js
+    ContractorScreen.js
+  /utils
+    loadModel.js
+    segmentFloor.js
+    applyTexture.js
+App.js
+
+==========================================
+GENERATE THE FOLLOWING
+==========================================
+- Full folder structure
+- All screen code
+- All component code
+- SAM model loading code
+- Local floor segmentation code
+- Texture blending code
+- Contractor mode logic
+- Navigation setup
+- Installation instructions
+- A working prototype the user can run immediately
+
+==========================================
+IMPORTANT RULES
+==========================================
+- NO OpenAI API
+- NO API keys
+- NO paid models
+- NO external image processing
+- EVERYTHING runs locally
+
+==========================================
+BEGIN BUILDING THE FULL APPLICATION
+==========================================

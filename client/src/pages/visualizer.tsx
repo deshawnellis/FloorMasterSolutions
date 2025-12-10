@@ -71,42 +71,16 @@ export default function Visualizer() {
     setCurrentImage(imageData);
   }, [setCurrentImage]);
 
+  // Floor detection is now handled locally in the FloorCanvas component
+  // This callback is kept for compatibility but detection happens in the canvas
   const handleDetectFloor = useCallback(async () => {
-    if (!currentImage) return;
-    
-    setIsDetecting(true);
-    try {
-      const response = await apiRequest("POST", "/api/detect-floor", { 
-        image: currentImage 
-      });
-      const result = await response.json();
-      
-      if (result.success && result.maskPath) {
-        setCurrentMask(result.maskPath);
-        toast({
-          title: "Floor detected",
-          description: "AI has identified the floor area. You can refine it with the brush tools.",
-        });
-      } else {
-        // Generate a simple default mask if AI fails
-        setCurrentMask("M 0,300 L 800,300 L 800,600 L 0,600 Z");
-        toast({
-          title: "Floor detection complete",
-          description: result.error || "Basic floor area detected. Use the brush tools to refine.",
-          variant: "default",
-        });
-      }
-    } catch (error) {
-      // Fallback mask for demo
-      setCurrentMask("M 0,300 L 800,300 L 800,600 L 0,600 Z");
-      toast({
-        title: "Using default floor area",
-        description: "You can manually adjust the floor selection using the brush tools.",
-      });
-    } finally {
-      setIsDetecting(false);
-    }
-  }, [currentImage, setCurrentMask, setIsDetecting, toast]);
+    // Detection is triggered from the FloorCanvas component
+    // which uses local browser-based AI processing
+    toast({
+      title: "Local AI Processing",
+      description: "Floor detection runs in your browser - no API keys needed!",
+    });
+  }, [toast]);
 
   const handleApplyFlooring = useCallback(async () => {
     if (!currentImage || !currentMask || !selectedTexture) {

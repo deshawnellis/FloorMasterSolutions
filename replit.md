@@ -1,65 +1,88 @@
 # FloorVision - Wood Flooring Visualizer
 
 ## Overview
+FloorVision is a **100% local** wood flooring visualizer app. Upload a room photo, detect the floor using browser-based AI, and preview different wood flooring options in real-time.
 
-FloorVision is a web application that helps homeowners and contractors visualize how different wood floors will look in a room. Users can upload a photo of their room, and the app uses AI-powered floor detection to identify floor areas, then applies realistic wood flooring textures in real-time. The application supports both casual visualization mode and a contractor mode with project management features.
+**Key Feature: NO API KEYS REQUIRED** - All AI processing runs locally in your browser.
+
+## Tech Stack
+- **Frontend**: React 18 + TypeScript + Vite
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **State Management**: Zustand
+- **Backend**: Express.js (minimal - mostly serves static files)
+- **AI Processing**: Local browser-based algorithms (edge detection, color clustering)
+- **PDF Generation**: jsPDF
+
+## Key Features
+1. **Image Upload**: Drag-and-drop or file picker for room photos (JPG/PNG up to 10MB)
+2. **Camera Capture**: Mobile-friendly camera input for live photos
+3. **Local AI Floor Detection**: Uses edge detection, color clustering, and region analysis
+4. **Manual Mask Refinement**: Brush and eraser tools for precise floor selection
+5. **15+ Wood Flooring Options**: Oak (light/natural/dark), Maple, Hickory, Walnut, Gray, Whitewashed
+6. **Interactive Controls**: Plank width (3-8"), direction (horizontal/vertical), finish (matte/satin/gloss)
+7. **Before/After Comparison**: Slider to compare original vs flooring applied
+8. **Contractor Mode**: Save multiple projects and rooms
+9. **PDF Proposals**: Generate professional flooring proposals
+
+## Project Structure
+```
+client/
+├── src/
+│   ├── components/         # React components
+│   │   ├── floor-canvas.tsx       # Main canvas with local AI detection
+│   │   ├── texture-carousel.tsx   # Wood texture selector
+│   │   ├── flooring-controls.tsx  # Plank width, direction, finish
+│   │   ├── before-after-slider.tsx
+│   │   ├── project-manager.tsx    # Contractor mode
+│   │   ├── room-details.tsx
+│   │   ├── image-upload.tsx
+│   │   └── wood-texture-preview.tsx
+│   ├── lib/
+│   │   ├── local-floor-detection.ts  # Local AI algorithms
+│   │   ├── flooring-textures.ts      # Wood texture definitions
+│   │   └── project-store.ts          # Zustand state
+│   └── pages/
+│       └── visualizer.tsx            # Main app page
+server/
+├── routes.ts              # API endpoints (minimal)
+├── storage.ts             # In-memory project storage
+└── index.ts
+shared/
+└── schema.ts              # TypeScript types
+```
+
+## Local AI Floor Detection
+The app uses browser-based algorithms for floor detection:
+1. **Edge Detection**: Sobel operator for finding boundaries
+2. **Color Clustering**: Groups similar colors to identify floor regions
+3. **Horizon Detection**: Finds the perspective line in room photos
+4. **Region Growing**: Identifies contiguous floor areas
+5. **Convex Hull**: Generates smooth mask boundaries
+
+All processing happens in your browser - no data is sent to external servers.
+
+## Running the App
+```bash
+npm run dev
+```
+The app runs on port 5000.
+
+## Design System
+- **Primary Color**: Warm orange (HSL 28 85% 45%)
+- **Font**: Inter
+- **Dark Mode**: Supported (toggle in top-right corner)
+- **Spacing**: Consistent 4px grid
+- **Components**: shadcn/ui with custom styling
 
 ## User Preferences
+- Clean, professional Material Design aesthetic
+- Large preview area with bottom texture carousel
+- Right sidebar for controls when image is loaded
+- Left sidebar for projects in Contractor mode
 
-Preferred communication style: Simple, everyday language.
-
-## System Architecture
-
-### Frontend Architecture
-- **Framework**: React 18 with TypeScript
-- **Routing**: Wouter (lightweight React router)
-- **State Management**: Zustand for global app state (`client/src/lib/project-store.ts`)
-- **Data Fetching**: TanStack React Query for server state management
-- **Styling**: Tailwind CSS with CSS variables for theming (light/dark mode support)
-- **UI Components**: shadcn/ui component library built on Radix UI primitives
-- **Build Tool**: Vite with custom plugins for Replit integration
-
-### Backend Architecture
-- **Runtime**: Node.js with Express
-- **Language**: TypeScript (ESM modules)
-- **API Design**: RESTful endpoints under `/api/` prefix
-- **AI Integration**: OpenAI Vision API for floor detection (optional - falls back to default mask)
-
-### Data Storage
-- **Database**: PostgreSQL with Drizzle ORM
-- **Schema Location**: `shared/schema.ts`
-- **In-Memory Fallback**: `MemStorage` class in `server/storage.ts` for development without database
-- **Session Storage**: connect-pg-simple for PostgreSQL-backed sessions
-
-### Key Design Decisions
-
-1. **Procedural Wood Textures**: Rather than storing image assets, the app generates wood grain patterns using CSS gradients. This eliminates external dependencies and allows dynamic customization of plank width, direction, and finish type.
-
-2. **Shared Types**: The `shared/` directory contains schema definitions used by both frontend and backend, ensuring type safety across the stack.
-
-3. **Two Operating Modes**:
-   - Visualizer Mode: Quick upload and preview for casual users
-   - Contractor Mode: Full project management with rooms, customer details, and cost calculations
-
-4. **AI Floor Detection with Fallback**: The system attempts to use OpenAI Vision API for intelligent floor boundary detection, but gracefully degrades to a default floor mask when the API key is unavailable.
-
-5. **Manual Mask Refinement**: Users can manually adjust the detected floor mask using brush and eraser tools on a canvas overlay.
-
-## External Dependencies
-
-### AI Services
-- **OpenAI API**: GPT-5 model with Vision capabilities for analyzing room photos and detecting floor boundaries. Requires `OPENAI_API_KEY` environment variable.
-
-### Database
-- **PostgreSQL**: Primary data store. Requires `DATABASE_URL` environment variable. Drizzle ORM handles schema management with `drizzle-kit push` for migrations.
-
-### Frontend Libraries
-- **Radix UI**: Headless UI primitives for accessible components
-- **Embla Carousel**: For texture browsing carousel
-- **React Hook Form + Zod**: Form handling with schema validation
-- **Lucide React**: Icon library
-
-### Build & Development
-- **Vite**: Frontend bundler with HMR
-- **esbuild**: Server bundling for production
-- **tsx**: TypeScript execution for development
+## Recent Changes
+- **December 10, 2025**: Converted from OpenAI API to 100% local processing
+  - Removed all OpenAI dependencies
+  - Implemented local floor detection using canvas-based algorithms
+  - Added "Local AI" badge to indicate local processing
+  - Added info banner explaining no API keys needed

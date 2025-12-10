@@ -1,132 +1,26 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import OpenAI from "openai";
 import { woodColors } from "../client/src/lib/flooring-textures";
 
-// the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
-// Initialize OpenAI client only if API key is available
-const openai = process.env.OPENAI_API_KEY 
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+// This app uses LOCAL AI processing only - no external APIs required
+// Floor detection runs entirely in the browser using canvas-based algorithms
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
   
-  // Floor detection using OpenAI Vision API
+  // Floor detection is now handled entirely on the client-side
+  // This endpoint is kept for compatibility but redirects to local processing
   app.post("/api/detect-floor", async (req, res) => {
-    try {
-      const { image } = req.body;
-      
-      if (!image) {
-        return res.status(400).json({ success: false, error: "No image provided" });
-      }
-
-      // Check if OpenAI is configured
-      if (!openai) {
-        // Return a default floor mask when AI is not available
-        const defaultMask = "M 50,350 L 750,350 L 780,580 L 20,580 Z";
-        return res.json({
-          success: true,
-          maskPath: defaultMask,
-          confidence: 0.5,
-          error: "AI detection requires OpenAI API key. Using estimated floor area.",
-        });
-      }
-
-      // Extract base64 data if it includes the data URL prefix
-      const base64Image = image.includes("base64,") 
-        ? image.split("base64,")[1] 
-        : image;
-
-      try {
-        // Use OpenAI Vision to analyze the image and identify floor boundaries
-        const response = await openai.chat.completions.create({
-          model: "gpt-5",
-          messages: [
-            {
-              role: "system",
-              content: `You are an expert at analyzing room photographs to identify floor areas. 
-              When given an image, analyze it and return a JSON object with floor boundary coordinates.
-              The coordinates should be normalized (0-1 range) for the SVG viewBox.
-              Focus on identifying the actual floor surface, excluding furniture, rugs, and walls.
-              Return in this JSON format: { "points": [{"x": 0.1, "y": 0.6}, {"x": 0.9, "y": 0.6}, {"x": 0.95, "y": 1}, {"x": 0.05, "y": 1}], "confidence": 0.85 }`
-            },
-            {
-              role: "user",
-              content: [
-                {
-                  type: "text",
-                  text: "Analyze this room image and identify the floor boundaries. Return the coordinates as a JSON object with points array representing the floor polygon vertices (normalized 0-1 coordinates) and a confidence score."
-                },
-                {
-                  type: "image_url",
-                  image_url: {
-                    url: `data:image/jpeg;base64,${base64Image}`
-                  }
-                }
-              ]
-            }
-          ],
-          response_format: { type: "json_object" },
-          max_completion_tokens: 1024,
-        });
-
-        const content = response.choices[0].message.content;
-        if (!content) {
-          throw new Error("No response from AI");
-        }
-
-        const result = JSON.parse(content);
-        
-        // Convert normalized coordinates to SVG path
-        // Assuming 800x600 viewBox for the canvas
-        const width = 800;
-        const height = 600;
-        
-        if (result.points && result.points.length >= 3) {
-          const pathPoints = result.points.map((p: { x: number; y: number }, i: number) => {
-            const x = Math.round(p.x * width);
-            const y = Math.round(p.y * height);
-            return i === 0 ? `M ${x},${y}` : `L ${x},${y}`;
-          });
-          
-          const maskPath = pathPoints.join(" ") + " Z";
-          
-          return res.json({
-            success: true,
-            maskPath,
-            maskPoints: result.points,
-            confidence: result.confidence || 0.7,
-          });
-        }
-
-        // Fallback if points are invalid
-        throw new Error("Invalid floor detection result");
-
-      } catch (aiError: any) {
-        console.error("AI floor detection error:", aiError);
-        
-        // Provide a reasonable default floor mask (bottom half of image)
-        const defaultMask = "M 50,350 L 750,350 L 780,580 L 20,580 Z";
-        
-        return res.json({
-          success: true,
-          maskPath: defaultMask,
-          confidence: 0.5,
-          error: "Using estimated floor area. You can refine it with the brush tools.",
-        });
-      }
-
-    } catch (error: any) {
-      console.error("Floor detection error:", error);
-      return res.status(500).json({ 
-        success: false, 
-        error: error.message || "Failed to detect floor" 
-      });
-    }
+    // All floor detection now happens locally in the browser
+    // Return a message indicating local processing should be used
+    return res.json({
+      success: true,
+      useLocalDetection: true,
+      message: "Floor detection runs locally in your browser - no API needed!",
+    });
   });
 
   // Apply flooring texture to image
