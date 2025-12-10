@@ -22,17 +22,29 @@ export type User = typeof users.$inferSelect;
 export const flooringTypes = ["wood", "tile", "carpet"] as const;
 export type FlooringType = typeof flooringTypes[number];
 
+// Wood sub-types (as shown in Floor Master concept)
+export const woodSubTypes = ["prefinished", "unfinished", "engineered", "lvp"] as const;
+export type WoodSubType = typeof woodSubTypes[number];
+
 // Flooring texture categories by type
 export const flooringCategories = [
-  // Wood
-  "oak-light",
-  "oak-natural", 
-  "oak-dark",
-  "maple",
-  "hickory",
-  "walnut",
-  "gray",
-  "whitewashed",
+  // Wood - Prefinished
+  "prefinished-oak",
+  "prefinished-maple",
+  "prefinished-walnut",
+  "prefinished-hickory",
+  // Wood - Unfinished
+  "unfinished-oak",
+  "unfinished-maple",
+  "unfinished-walnut",
+  // Wood - Engineered
+  "engineered-oak",
+  "engineered-walnut",
+  "engineered-hickory",
+  // Wood - LVP
+  "lvp-oak",
+  "lvp-gray",
+  "lvp-walnut",
   // Tile
   "ceramic",
   "porcelain",
@@ -53,10 +65,26 @@ export interface FlooringTexture {
   id: string;
   name: string;
   type: FlooringType;
+  subType?: WoodSubType;
   category: typeof flooringCategories[number];
   previewUrl: string;
   textureUrl: string;
+  description?: string;
 }
+
+// Flooring type descriptions (for educational content)
+export const flooringTypeDescriptions: Record<FlooringType, string> = {
+  wood: "Natural hardwood flooring offers timeless beauty and durability. Choose from prefinished, unfinished, engineered, or LVP options.",
+  tile: "Durable and water-resistant tile flooring is perfect for kitchens, bathrooms, and high-traffic areas. Available in ceramic, porcelain, marble, and more.",
+  carpet: "Soft and comfortable carpet flooring adds warmth and insulation to any room. Choose from plush, berber, frieze, and pattern styles.",
+};
+
+export const woodSubTypeDescriptions: Record<WoodSubType, string> = {
+  prefinished: "Prefinished flooring comes already sanded, stained, and sealed by the manufacturer. Ready to use once installed, saving time and providing a consistent, durable finish.",
+  unfinished: "Unfinished wood gives you complete control over the final look. Sand and stain to your exact color preferences for a seamless, customized appearance.",
+  engineered: "Engineered flooring has a real hardwood top layer with plywood backing for stability. More resistant to moisture and temperature changes than solid wood.",
+  lvp: "Luxury Vinyl Plank (LVP) is durable, waterproof, and scratch-resistant. Mimics the look of real wood at a more affordable price with less maintenance.",
+};
 
 export interface FlooringSettings {
   textureId: string;

@@ -18,18 +18,24 @@ FloorVision is a **100% local** wood flooring visualizer app. Upload a room phot
 2. **Camera Capture**: Mobile-friendly camera input for live photos
 3. **Local AI Floor Detection**: Uses edge detection, color clustering, and region analysis
 4. **Manual Mask Refinement**: Brush and eraser tools for precise floor selection
-5. **3 Flooring Types**: Wood, Tile, and Carpet options for customers to choose from
-6. **35+ Flooring Options**:
-   - **Wood** (16 options): Oak (light/natural/dark), Maple, Hickory, Walnut, Gray, Whitewashed
+5. **3 Flooring Types**: Wood, Tile, and Carpet with card-based selection UI
+6. **Wood Sub-Types** (inspired by Floor Master Solutions):
+   - **Prefinished**: Factory-finished, ready to install
+   - **Unfinished**: Customize with your own stain
+   - **Engineered**: Stable plywood core construction
+   - **LVP**: Luxury Vinyl Plank - waterproof and durable
+7. **35+ Flooring Options**:
+   - **Wood** (20 options): Oak, Maple, Walnut, Hickory across all sub-types
    - **Tile** (12 options): Ceramic, Porcelain, Marble, Slate, Terracotta
    - **Carpet** (9 options): Plush, Berber, Frieze, Pattern styles
-7. **Interactive Controls**: 
+8. **Educational Content**: Descriptions for each flooring type explaining benefits
+9. **Interactive Controls**: 
    - Wood: Plank width (3-8"), direction, finish
    - Tile: Tile size (6-24"), finish
    - Carpet: Uniform pattern application
-8. **Before/After Comparison**: Slider to compare original vs flooring applied
-9. **Contractor Mode**: Save multiple projects and rooms
-10. **PDF Proposals**: Generate professional flooring proposals
+10. **Before/After Comparison**: Slider to compare original vs flooring applied
+11. **Contractor Mode**: Save multiple projects and rooms
+12. **PDF Proposals**: Generate professional flooring proposals
 
 ## Project Structure
 ```

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Project, Room, FlooringSettings, FlooringTexture, FlooringType } from "@shared/schema";
+import type { Project, Room, FlooringSettings, FlooringTexture, FlooringType, WoodSubType } from "@shared/schema";
 
 interface AppState {
   // Mode
