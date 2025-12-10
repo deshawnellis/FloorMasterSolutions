@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Project, Room, FlooringSettings, FlooringTexture } from "@shared/schema";
+import type { Project, Room, FlooringSettings, FlooringTexture, FlooringType } from "@shared/schema";
 
 interface AppState {
   // Mode
@@ -15,6 +15,9 @@ interface AppState {
   
   processedImage: string | null;
   setProcessedImage: (image: string | null) => void;
+
+  selectedFlooringType: FlooringType;
+  setSelectedFlooringType: (type: FlooringType) => void;
 
   selectedTexture: FlooringTexture | null;
   setSelectedTexture: (texture: FlooringTexture | null) => void;
@@ -70,9 +73,13 @@ export const useAppStore = create<AppState>((set, get) => ({
   processedImage: null,
   setProcessedImage: (image) => set({ processedImage: image }),
 
+  selectedFlooringType: "wood",
+  setSelectedFlooringType: (type) => set({ selectedFlooringType: type, selectedTexture: null }),
+
   selectedTexture: null,
   setSelectedTexture: (texture) => set((state) => ({
     selectedTexture: texture,
+    selectedFlooringType: texture?.type || state.selectedFlooringType,
     flooringSettings: texture ? { ...state.flooringSettings, textureId: texture.id } : state.flooringSettings,
   })),
 

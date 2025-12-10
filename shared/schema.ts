@@ -18,8 +18,13 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 
-// Flooring texture types
+// Flooring types
+export const flooringTypes = ["wood", "tile", "carpet"] as const;
+export type FlooringType = typeof flooringTypes[number];
+
+// Flooring texture categories by type
 export const flooringCategories = [
+  // Wood
   "oak-light",
   "oak-natural", 
   "oak-dark",
@@ -28,6 +33,17 @@ export const flooringCategories = [
   "walnut",
   "gray",
   "whitewashed",
+  // Tile
+  "ceramic",
+  "porcelain",
+  "marble",
+  "slate",
+  "terracotta",
+  // Carpet
+  "plush",
+  "berber",
+  "frieze",
+  "pattern",
 ] as const;
 
 export const finishTypes = ["matte", "satin", "gloss"] as const;
@@ -36,6 +52,7 @@ export const plankDirections = [0, 90] as const;
 export interface FlooringTexture {
   id: string;
   name: string;
+  type: FlooringType;
   category: typeof flooringCategories[number];
   previewUrl: string;
   textureUrl: string;

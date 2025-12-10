@@ -42,6 +42,7 @@ export default function Visualizer() {
     setCurrentMask,
     processedImage,
     setProcessedImage,
+    selectedFlooringType,
     selectedTexture,
     setSelectedTexture,
     flooringSettings,
@@ -385,6 +386,7 @@ export default function Visualizer() {
               settings={flooringSettings}
               onSettingsChange={updateFlooringSettings}
               disabled={!selectedTexture}
+              flooringType={selectedFlooringType}
             />
 
             {mode === "contractor" && selectedRoom && (

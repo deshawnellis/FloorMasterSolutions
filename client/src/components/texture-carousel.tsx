@@ -2,9 +2,17 @@ import { useState } from "react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WoodTexturePreview } from "./wood-texture-preview";
-import { flooringTextures, categoryLabels, getTexturesByCategory } from "@/lib/flooring-textures";
+import { 
+  flooringTextures, 
+  categoryLabels, 
+  getTexturesByType,
+  getTexturesByCategory,
+  flooringTypeLabels,
+  categoriesByType,
+} from "@/lib/flooring-textures";
 import { cn } from "@/lib/utils";
-import type { FlooringTexture } from "@shared/schema";
+import type { FlooringTexture, FlooringType } from "@shared/schema";
+import { Layers, Grid3X3, Sofa } from "lucide-react";
 
 interface TextureCarouselProps {
   selectedTextureId: string | null;
@@ -14,16 +22,11 @@ interface TextureCarouselProps {
   finishType?: "matte" | "satin" | "gloss";
 }
 
-const categories = [
-  "oak-light",
-  "oak-natural",
-  "oak-dark",
-  "maple",
-  "hickory",
-  "walnut",
-  "gray",
-  "whitewashed",
-] as const;
+const flooringTypeIcons: Record<FlooringType, typeof Layers> = {
+  wood: Layers,
+  tile: Grid3X3,
+  carpet: Sofa,
+};
 
 export function TextureCarousel({
   selectedTextureId,
@@ -32,28 +35,62 @@ export function TextureCarousel({
   direction = 0,
   finishType = "satin",
 }: TextureCarouselProps) {
+  const [activeType, setActiveType] = useState<FlooringType>("wood");
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
+  const texturesForType = getTexturesByType(activeType);
+  const categoriesForType = categoriesByType[activeType];
+  
   const filteredTextures = activeCategory === "all" 
-    ? flooringTextures 
+    ? texturesForType 
     : getTexturesByCategory(activeCategory);
+
+  const handleTypeChange = (type: FlooringType) => {
+    setActiveType(type);
+    setActiveCategory("all");
+  };
 
   return (
     <div className="flex flex-col gap-4 p-4 bg-card rounded-lg border border-card-border">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h3 className="text-lg font-medium">Flooring Library</h3>
         <span className="text-sm text-muted-foreground">
           {filteredTextures.length} options
         </span>
       </div>
 
+      {/* Flooring Type Selector */}
+      <div className="flex gap-2">
+        {(["wood", "tile", "carpet"] as FlooringType[]).map(type => {
+          const Icon = flooringTypeIcons[type];
+          return (
+            <button
+              key={type}
+              onClick={() => handleTypeChange(type)}
+              className={cn(
+                "flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all",
+                "hover-elevate active-elevate-2",
+                activeType === type 
+                  ? "bg-primary text-primary-foreground" 
+                  : "bg-muted text-muted-foreground"
+              )}
+              data-testid={`button-type-${type}`}
+            >
+              <Icon className="w-4 h-4" />
+              {flooringTypeLabels[type]}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Category Tabs */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory}>
         <ScrollArea className="w-full">
           <TabsList className="inline-flex h-9 w-max">
             <TabsTrigger value="all" data-testid="tab-category-all">
-              All
+              All {flooringTypeLabels[activeType]}
             </TabsTrigger>
-            {categories.map(cat => (
+            {categoriesForType.map(cat => (
               <TabsTrigger 
                 key={cat} 
                 value={cat}
@@ -67,6 +104,7 @@ export function TextureCarousel({
         </ScrollArea>
       </Tabs>
 
+      {/* Texture Grid */}
       <ScrollArea className="w-full">
         <div className="flex gap-3 pb-2">
           {filteredTextures.map(texture => (
