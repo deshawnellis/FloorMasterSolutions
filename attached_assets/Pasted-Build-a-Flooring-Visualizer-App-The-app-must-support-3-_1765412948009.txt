@@ -1,0 +1,133 @@
+Build a Flooring Visualizer App.
+
+The app must support 3 major flooring categories:
+1. Wood Flooring
+2. Tile Flooring
+3. Carpet Flooring
+
+=========================
+DATA REQUIREMENTS
+=========================
+Create 3 structured datasets (JSON arrays):
+
+1. Wood Flooring Dataset
+   Each item must include:
+   - name
+   - category (Hardwood, Softwood, Engineered, Exotic, Sustainable)
+   - description
+   - photo placeholder
+   - short summary
+
+   Use the following list:
+
+   Cork, Hickory, Maple, Walnut, Bamboo, Cherry, Pine,
+   Brazilian Cherry/Jatoba, Red Oak, White Oak, Parquet,
+   Mahogany, Ash, Wenge, Bubinga, Teak.
+
+2. Tile Dataset
+   Must include:
+   - name
+   - overview
+   - durability
+   - best_for
+   - pros array
+   - cons array
+
+   Tile types:
+   Ceramic, Stone, Porcelain, Mosaic, Vinyl
+
+   Also include:
+   - Traffic classes (Class I–V)
+   - Tile patterns (Straight Lay, Diagonal, Herringbone, Chevron, Brick Pattern, Basket Weave, Pinwheel, Versailles, Modular, Hexagonal)
+   - Tile shapes (Square, Rectangle, Hexagon, Octagon, Triangle, Penny, Picket, Arabesque, Lantern)
+   - Tile sizes (2 in, 4 in, 12 in, 18 in, 24 in, Large Format, Custom)
+
+3. Carpet Dataset
+   Must include:
+   - Fiber type
+   - characteristics
+   - pros
+   - cons
+   - summary
+   - best_for
+
+   Include:
+   Wool, Nylon, Polyester, Olefin, Triexta
+
+   Also include carpet grade info (Low, Mid, High)
+   And backing types (Action Back, Foam, Jute, Rubber, Soft Back)
+   And pile types (Cut Pile, Loop Pile, Cut & Loop).
+
+=========================
+USER FLOW (IMPORTANT)
+=========================
+The flow MUST be:
+
+1. User chooses flooring category:
+   - Wood  
+   - Tile  
+   - Carpet  
+
+2. User chooses specific flooring option  
+   (Example: “Herringbone Porcelain” or “White Oak” or “Soft Wool Carpet”).
+
+3. THEN the app shows the "Upload Room Photo" screen.
+
+4. User uploads a photo.
+
+5. AI processes the image:
+   - Detects floor area
+   - Creates a mask
+   - Applies the selected flooring type
+   - Matches lighting and perspective
+   - Outputs the final rendered image
+
+6. Show result with:
+   - Before/After slider
+   - Ability to change floor and re-render
+   - Download button
+
+=========================
+BACKEND (REQUIRED BEHAVIOR)
+=========================
+Create an API endpoint:
+
+POST /apply-floor
+Inputs:
+  - selectedFloor (text)
+  - image (file upload)
+
+Process:
+  - Use OpenAI Vision (gpt-4o-mini or equivalent)
+  - Detect floor area
+  - Replace floor with the selected flooring texture
+  - Return final AI-generated image (base64)
+
+Output:
+  - JSON { success, selectedFloor, finalImage }
+
+=========================
+UI REQUIREMENTS
+=========================
+Create 3 sections:
+
+1. Flooring Category Select  
+   - 3 large buttons (Wood, Tile, Carpet)
+
+2. Flooring Selector  
+   - Dynamic cards or carousel showing flooring options  
+   - Each card shows name, category, short summary, photo placeholder
+
+3. Photo Upload + Render Screen  
+   - Drag-and-drop upload box  
+   - “Apply Flooring” button  
+   - Loader animation while AI processes  
+   - Before/After slider for final output  
+
+=========================
+OTHER REQUIREMENTS
+=========================
+- Use clean modern UI  
+- Include placeholder photos for now  
+- Make the system modular so I can add more flooring later  
+- Keep the code compatible with Replit (Node.js)  
