@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +20,7 @@ import {
   Menu,
   CheckCircle,
   Info,
+  TreeDeciduous,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { 
@@ -55,6 +56,7 @@ import nylonCarpetImage from "@assets/stock_images/nylon_carpet_floorin_ab9514fd
 import polyesterCarpetImage from "@assets/stock_images/soft_polyester_carpe_59db4943.jpg";
 import olefinCarpetImage from "@assets/stock_images/olefin_polypropylene_48fcfd8b.jpg";
 import woolCarpetImage from "@assets/stock_images/luxury_wool_carpet_n_e14a0b5f.jpg";
+import triextaCarpetImage from "@assets/stock_images/triexta_carpet_soft__b79556ff.jpg";
 import prefinishedWoodImage from "@assets/stock_images/prefinished_hardwood_b3b925fa.jpg";
 import unfinishedWoodImage from "@assets/stock_images/unfinished_raw_hardw_9ea263b4.jpg";
 import engineeredWoodImage from "@assets/stock_images/engineered_hardwood__3022b39f.jpg";
@@ -72,6 +74,7 @@ const carpetSubTypeImages: Record<CarpetSubType, string> = {
   polyester: polyesterCarpetImage,
   olefin: olefinCarpetImage,
   wool: woolCarpetImage,
+  triexta: triextaCarpetImage,
 };
 
 const tileSubTypeImages: Record<TileSubType, string> = {
@@ -262,6 +265,15 @@ export default function Home() {
         {/* Content */}
         <ScrollArea className="flex-1 p-4 md:p-6">
           <div className="max-w-2xl mx-auto space-y-4 md:space-y-6">
+            <div className="flex flex-wrap justify-center gap-2 mb-4">
+              <Link href="/wood-species">
+                <Button variant="outline" size="sm" className="gap-1.5" data-testid="link-wood-species-guide">
+                  <TreeDeciduous className="h-4 w-4" />
+                  Wood Species Guide
+                </Button>
+              </Link>
+            </div>
+            
             <div className="text-center space-y-2">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">LET'S PICK YOUR FLOORS!</h2>
               <Badge variant="secondary" className="gap-1 text-xs">

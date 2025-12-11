@@ -39,6 +39,7 @@ FloorVision is a **100% local** wood flooring visualizer app inspired by Floor M
    - **Polyester**: Very soft, affordable, perfect for bedrooms
    - **Olefin**: Stain-resistant, ideal for basements
    - **Wool**: Natural, luxurious, premium choice
+   - **Triexta**: SmartStrand technology, stain-resistant, soft, durable
 9. **90+ Flooring Options**:
    - **Wood** (20 options): Oak, Maple, Walnut, Hickory across all sub-types
    - **Tile** (50+ options): All tile sub-types with multiple colors/styles
@@ -74,6 +75,7 @@ client/
 │   └── pages/
 │       ├── landing.tsx               # Public landing page
 │       ├── home.tsx                  # Main selection page (Floor Master style)
+│       ├── wood-species.tsx          # Public Wood Species Guide (16 species)
 │       ├── contractors.tsx           # Contractor matching page
 │       ├── flow/
 │       │   ├── select-features.tsx   # Texture & settings selection
@@ -91,8 +93,9 @@ shared/
 ```
 
 ## User Flow
-1. **Landing Page** - Public page with hero, features, login/join buttons
-2. **Home (LET'S DESIGN)** - Select flooring type (Wood/Carpet/Tile)
+1. **Landing Page** - Public page with hero, features, login/join buttons, Wood Species Guide link
+2. **Wood Species Guide** (/wood-species) - Public page with 16 wood species, photos, categories, and educational content
+3. **Home (LET'S DESIGN)** - Select flooring type (Wood/Carpet/Tile)
    - Wood expands to show sub-types: Prefinished, Engineered, LVP, Unfinished
    - Tile expands to show sub-types: Porcelain, Ceramic, Natural Stone, Glass, Mosaic, LVT, Cement
    - Carpet expands to show fiber types: Nylon, Polyester, Olefin, Wool
@@ -133,9 +136,17 @@ The app runs on port 5000.
 - Left sidebar for projects in Contractor mode
 
 ## Recent Changes
+- **December 11, 2025**: Added Wood Species Guide page and expanded educational content
+  - Created publicly accessible Wood Species Guide page (/wood-species)
+  - 16 wood species with photos, categories, and detailed descriptions
+  - Species categories: Hardwood, Softwood, Exotic, Sustainable, Patterned
+  - Search and filter functionality for species
+  - Added Triexta as 5th carpet fiber type (SmartStrand technology)
+  - Updated landing page with Wood Species Guide button for guests
+  - All flooring sub-types now have thumbnail images and Learn More dialogs
 - **December 10, 2025**: Added comprehensive sub-type selection for all flooring types
   - Added 7 Tile Sub-Types with stock images and educational content
-  - Added 4 Carpet Sub-Types (fiber types) with stock images and educational content
+  - Added 5 Carpet Sub-Types (fiber types) with stock images and educational content
   - Expanded texture library to 90+ options across all sub-types
   - Each sub-type has "Learn More" dialog with detailed descriptions
   - Textures filter by selected sub-type on features page

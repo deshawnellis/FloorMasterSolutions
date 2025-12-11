@@ -837,6 +837,58 @@ export const flooringTextures: FlooringTexture[] = [
     textureUrl: "",
     description: "Classic woven herringbone in premium wool",
   },
+
+  // ========== CARPET - TRIEXTA (Modern Eco-Friendly Fiber) ==========
+  {
+    id: "triexta-plush-ivory",
+    name: "Ivory Plush Triexta",
+    type: "carpet",
+    carpetSubType: "triexta",
+    category: "triexta-plush",
+    previewUrl: "",
+    textureUrl: "",
+    description: "Ultra-soft eco-friendly fiber with built-in stain resistance",
+  },
+  {
+    id: "triexta-plush-silver",
+    name: "Silver Plush Triexta",
+    type: "carpet",
+    carpetSubType: "triexta",
+    category: "triexta-plush",
+    previewUrl: "",
+    textureUrl: "",
+    description: "Modern silver tone with exceptional softness",
+  },
+  {
+    id: "triexta-plush-taupe",
+    name: "Taupe Plush Triexta",
+    type: "carpet",
+    carpetSubType: "triexta",
+    category: "triexta-plush",
+    previewUrl: "",
+    textureUrl: "",
+    description: "Warm neutral perfect for any room",
+  },
+  {
+    id: "triexta-frieze-charcoal",
+    name: "Charcoal Frieze Triexta",
+    type: "carpet",
+    carpetSubType: "triexta",
+    category: "triexta-frieze",
+    previewUrl: "",
+    textureUrl: "",
+    description: "Twisted fibers hide footprints and wear",
+  },
+  {
+    id: "triexta-frieze-mocha",
+    name: "Mocha Frieze Triexta",
+    type: "carpet",
+    carpetSubType: "triexta",
+    category: "triexta-frieze",
+    previewUrl: "",
+    textureUrl: "",
+    description: "Rich brown tones with casual texture",
+  },
   {
     id: "wool-pattern-diamond",
     name: "Diamond Pattern Wool",
@@ -1035,6 +1087,7 @@ export const carpetSubTypeLabels: Record<CarpetSubType, string> = {
   polyester: "Polyester",
   olefin: "Olefin",
   wool: "Wool",
+  triexta: "Triexta",
 };
 
 export const categoriesByType: Record<FlooringType, string[]> = {

@@ -14,6 +14,7 @@ import UploadPhoto from "@/pages/flow/upload-photo";
 import Summary from "@/pages/flow/summary";
 import Visualizer from "@/pages/visualizer";
 import Contractors from "@/pages/contractors";
+import WoodSpecies from "@/pages/wood-species";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -28,6 +29,9 @@ function Router() {
 
   return (
     <Switch>
+      {/* Public routes accessible without authentication */}
+      <Route path="/wood-species" component={WoodSpecies} />
+      
       {!isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (

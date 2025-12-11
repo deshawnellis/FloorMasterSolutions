@@ -1,7 +1,8 @@
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Layers, Grid3X3, Sofa, Camera, Wand2, FileText, ArrowRight, CheckCircle, Sparkles } from "lucide-react";
+import { Layers, Grid3X3, Sofa, Camera, Wand2, FileText, ArrowRight, CheckCircle, Sparkles, TreeDeciduous } from "lucide-react";
 
 const features = [
   {
@@ -30,20 +31,20 @@ const flooringTypes = [
   {
     icon: Layers,
     type: "Hardwood",
-    description: "Prefinished, Engineered, LVP & more",
+    description: "16 Wood Species: Oak, Maple, Walnut & more",
     count: "20+ options",
   },
   {
     icon: Grid3X3,
     type: "Tile",
-    description: "Ceramic, Porcelain, Marble & Slate",
-    count: "12+ options",
+    description: "7 Tile Types: Ceramic, Porcelain, Stone & more",
+    count: "50+ options",
   },
   {
     icon: Sofa,
     type: "Carpet",
-    description: "Plush, Berber, Frieze & Patterns",
-    count: "9+ options",
+    description: "5 Fiber Types: Nylon, Wool, Triexta & more",
+    count: "25+ options",
   },
 ];
 
@@ -76,6 +77,12 @@ export default function Landing() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </a>
+              <Link href="/wood-species">
+                <Button size="lg" variant="outline" className="gap-2" data-testid="button-wood-species-guide">
+                  <TreeDeciduous className="w-4 h-4" />
+                  Wood Species Guide
+                </Button>
+              </Link>
               <a href="/api/login">
                 <Button size="lg" variant="outline" data-testid="button-login">
                   Log In
