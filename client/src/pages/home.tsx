@@ -28,10 +28,15 @@ import {
   woodSubTypeDescriptions,
   tileSubTypeDescriptions,
   carpetSubTypeDescriptions,
+  woodSpecies,
+  woodSpeciesLabels,
+  woodSpeciesDescriptions,
+  woodSpeciesCategories,
   type FlooringType,
   type WoodSubType,
   type TileSubType,
   type CarpetSubType,
+  type WoodSpecies,
 } from "@shared/schema";
 import { woodSubTypeLabels, tileSubTypeLabels, carpetSubTypeLabels } from "@/lib/flooring-textures";
 import { useAppStore } from "@/lib/project-store";
@@ -61,6 +66,51 @@ import prefinishedWoodImage from "@assets/stock_images/prefinished_hardwood_b3b9
 import unfinishedWoodImage from "@assets/stock_images/unfinished_raw_hardw_9ea263b4.jpg";
 import engineeredWoodImage from "@assets/stock_images/engineered_hardwood__3022b39f.jpg";
 import lvpWoodImage from "@assets/stock_images/luxury_vinyl_plank_l_71d7ef0e.jpg";
+
+// Wood species images
+import corkImage from "@assets/stock_images/cork_flooring_wood_f_e5c0adc4.jpg";
+import hickoryImage from "@assets/stock_images/hickory_hardwood_flo_020cfcb1.jpg";
+import mapleImage from "@assets/stock_images/maple_hardwood_floor_42c36933.jpg";
+import walnutImage from "@assets/stock_images/walnut_dark_wood_flo_b964b2fb.jpg";
+import bambooImage from "@assets/stock_images/bamboo_floor_planks__e6bd3208.jpg";
+import cherryImage from "@assets/stock_images/cherry_hardwood_floo_08dc306c.jpg";
+import pineImage from "@assets/stock_images/pine_wood_floor_plan_706cabb0.jpg";
+import brazilianCherryImage from "@assets/stock_images/brazilian_cherry_jat_8b74a1be.jpg";
+import redOakImage from "@assets/stock_images/red_oak_hardwood_flo_baf8d7b8.jpg";
+import whiteOakImage from "@assets/stock_images/white_oak_hardwood_f_f6cba470.jpg";
+import parquetImage from "@assets/stock_images/parquet_wood_floor_g_ac6d1bf5.jpg";
+import mahoganyImage from "@assets/stock_images/mahogany_hardwood_fl_5eb05e12.jpg";
+import ashImage from "@assets/stock_images/ash_wood_floor_light_5dc7b3f5.jpg";
+import wengeImage from "@assets/stock_images/wenge_dark_exotic_ha_eca07467.jpg";
+import bubingaImage from "@assets/stock_images/bubinga_exotic_afric_48b38708.jpg";
+import teakImage from "@assets/stock_images/teak_hardwood_floor__9333995d.jpg";
+
+const woodSpeciesImages: Record<WoodSpecies, string> = {
+  cork: corkImage,
+  hickory: hickoryImage,
+  maple: mapleImage,
+  walnut: walnutImage,
+  bamboo: bambooImage,
+  cherry: cherryImage,
+  pine: pineImage,
+  "brazilian-cherry": brazilianCherryImage,
+  "red-oak": redOakImage,
+  "white-oak": whiteOakImage,
+  parquet: parquetImage,
+  mahogany: mahoganyImage,
+  ash: ashImage,
+  wenge: wengeImage,
+  bubinga: bubingaImage,
+  teak: teakImage,
+};
+
+const speciesCategoryColors: Record<string, string> = {
+  Hardwood: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  Softwood: "bg-green-500/10 text-green-600 dark:text-green-400",
+  Exotic: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
+  Sustainable: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  Patterned: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+};
 
 const woodSubTypeImages: Record<WoodSubType, string> = {
   prefinished: prefinishedWoodImage,
@@ -400,11 +450,27 @@ export default function Home() {
                           </div>
                         </div>
                         
-                        <div className="pt-2">
-                          <Button variant="ghost" className="gap-2 text-muted-foreground p-0 h-auto text-sm">
-                            <HelpCircle className="w-4 h-4" />
-                            Still need help?
-                          </Button>
+                        {/* Wood Species Carousel */}
+                        <div className="pt-4 border-t">
+                          <div className="flex items-center justify-between mb-3">
+                            <p className="text-sm font-medium">Explore 16 Wood Species</p>
+                            <Link href="/wood-species">
+                              <Button variant="ghost" size="sm" className="text-xs gap-1" data-testid="button-view-all-species">
+                                View All
+                                <ChevronRight className="w-3 h-3" />
+                              </Button>
+                            </Link>
+                          </div>
+                          <div className="relative">
+                            <div className="flex gap-3 overflow-x-auto pb-2 -mx-3 px-3 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+                              {woodSpecies.map((species) => (
+                                <WoodSpeciesCard key={species} species={species} />
+                              ))}
+                            </div>
+                          </div>
+                          <p className="text-xs text-muted-foreground mt-2 text-center">
+                            Swipe to explore different wood species
+                          </p>
                         </div>
                       </CardContent>
                     )}
@@ -441,7 +507,7 @@ export default function Home() {
                         <div className="pt-3">
                           <p className="text-sm font-medium mb-3">Choose your carpet fiber:</p>
                           <div className="grid gap-3">
-                            {(["nylon", "polyester", "olefin", "wool"] as CarpetSubType[]).map(subType => (
+                            {(["nylon", "polyester", "olefin", "wool", "triexta"] as CarpetSubType[]).map(subType => (
                               <CarpetSubTypeCard
                                 key={subType}
                                 subType={subType}
@@ -717,6 +783,69 @@ function CarpetSubTypeCard({ subType, isSelected, onSelect }: CarpetSubTypeCardP
             Select {carpetSubTypeLabels[subType]}
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface WoodSpeciesCardProps {
+  species: WoodSpecies;
+}
+
+function WoodSpeciesCard({ species }: WoodSpeciesCardProps) {
+  const category = woodSpeciesCategories[species];
+  
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <div 
+          className="flex-shrink-0 w-36 sm:w-44 snap-start cursor-pointer group"
+          data-testid={`card-species-${species}`}
+        >
+          <div className="rounded-lg overflow-hidden border bg-card hover-elevate transition-all">
+            <div className="relative h-24 sm:h-28 overflow-hidden">
+              <img 
+                src={woodSpeciesImages[species]} 
+                alt={woodSpeciesLabels[species]}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <Badge 
+                className={cn(
+                  "absolute top-2 left-2 text-[10px] px-1.5 py-0.5",
+                  speciesCategoryColors[category]
+                )}
+              >
+                {category}
+              </Badge>
+            </div>
+            <div className="p-2">
+              <h4 className="font-semibold text-xs sm:text-sm truncate">{woodSpeciesLabels[species]}</h4>
+              <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 mt-0.5">
+                {woodSpeciesDescriptions[species].split('.')[0]}.
+              </p>
+            </div>
+          </div>
+        </div>
+      </DialogTrigger>
+      
+      <DialogContent className="max-w-md mx-4 sm:mx-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <TreeDeciduous className="w-5 h-5" />
+            {woodSpeciesLabels[species]}
+          </DialogTitle>
+        </DialogHeader>
+        <img 
+          src={woodSpeciesImages[species]} 
+          alt={woodSpeciesLabels[species]}
+          className="w-full h-40 object-cover rounded-lg"
+        />
+        <Badge className={cn("w-fit", speciesCategoryColors[category])}>
+          {category}
+        </Badge>
+        <div className="prose prose-sm dark:prose-invert text-sm">
+          <p>{woodSpeciesDescriptions[species]}</p>
         </div>
       </DialogContent>
     </Dialog>

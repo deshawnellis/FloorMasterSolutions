@@ -136,7 +136,9 @@ The app runs on port 5000.
 - Left sidebar for projects in Contractor mode
 
 ## Recent Changes
-- **December 11, 2025**: Added Wood Species Guide page and expanded educational content
+- **December 11, 2025**: Added Wood Species carousel in Wood tab + Wood Species Guide page
+  - **NEW: Wood species carousel in Wood tab** - Swipeable horizontal carousel showing all 16 wood species with photos directly in the Wood selection card
+  - Click any species card to see full description and photo in a popup dialog
   - Created publicly accessible Wood Species Guide page (/wood-species)
   - 16 wood species with photos, categories, and detailed descriptions
   - Species categories: Hardwood, Softwood, Exotic, Sustainable, Patterned
